@@ -1,0 +1,15 @@
+{
+ "title": "Awakening", "world": "castle",
+ "sets": {"night": {"world": "castle", "sky": "241b4d", "zenith": "07081c", "floor": "2a2547"}},
+ "cast": {"Ren": {"type": "knight", "at": [0, 0]}},
+ "shots": [
+  {"world": "night", "sec": 1.4, "cam": "wide", "move": "top_drop", "actors": {"Ren": "idle"}, "fx": [{"type": "sigil", "from": "Ren", "color": "ff3b6b"}]},
+  {"world": "night", "sec": 0.8, "cam": "eyes", "move": "crash_zoom", "focus": "Ren", "actors": {"Ren": {"do": "idle", "mood": "focused"}}},
+  {"world": "night", "sec": 1.6, "cam": "low", "move": "spin", "focus": "Ren", "actors": {"Ren": {"do": "lift", "mood": "angry"}},
+   "fx": [{"type": "aura_flame", "from": "Ren", "color": "7c4dff", "color2": "d1c4ff", "height": 3.6}, {"type": "debris_rise", "from": "Ren"}]},
+  {"world": "night", "sec": 1.5, "cam": "wide", "move": "dutch", "actors": {"Ren": "stomp"},
+   "fx": [{"type": "impact", "at": 0.45}, {"type": "shockwave", "from": "Ren", "at": 0.5, "color": "b388ff"}, {"type": "ground_cracks", "from": "Ren", "at": 0.5}]},
+  {"world": "night", "sec": 1.8, "cam": "wide", "move": "rise", "actors": {"Ren": {"do": "cast", "mood": "focused"}},
+   "fx": [{"type": "sky_pillar", "from": "Ren", "color": "8fd8ff"}, {"type": "lightning_dome", "from": "Ren", "count": 14}]}
+ ]
+}

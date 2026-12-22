@@ -50,6 +50,10 @@ struct Stage: Scene {
    else if(op==5){V p=xyz(),q=xyz(),r=xyz();double w=get();int c=get();arc(m,p,q,r,w,c);}
    else if(op==6){V p=xyz();double w=get();int c=get();star(m,p,w,c);}
    else if(op==7){V p=xyz();int c=get();hand(m.at(p),c);}
+   else if(op==8){
+    V p=m(xyz()),q=m(xyz()),r=m(xyz()),c=col();
+    tri({proj(p),c},{proj(q),c},{proj(r),c});
+   }
    else abort();
   }
   finish();

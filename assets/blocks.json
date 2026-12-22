@@ -31,4 +31,348 @@
  "celebrate":[
   {"cam":"pull","sec":2.1,"actors":{"$a":{"do":"cheer","at":[-0.68,0],"mood":"happy"},"$b":{"do":"dance","at":[0.68,0],"mood":"happy"}},"crowd":6,"crowdAction":"wave","fx":["confetti"],"caption":"$title"}
  ]
+,
+  "relay": [
+    {
+      "cam": "track",
+      "focus": "$a",
+      "move": "chase",
+      "sec": 1.43,
+      "actors": {
+        "$a": {
+          "do": "sprint",
+          "at": [
+            -2.7,
+            0
+          ],
+          "to": [
+            -0.68,
+            0
+          ],
+          "hold": "$item"
+        }
+      },
+      "react": true
+    },
+    {
+      "cam": "hands",
+      "aim": [
+        0,
+        1,
+        0
+      ],
+      "sec": 0.7,
+      "props": [
+        {
+          "type": "$item",
+          "at": [
+            -0.5,
+            1,
+            0.25
+          ],
+          "to": [
+            0.56,
+            0.93,
+            0.25
+          ],
+          "arc": 0.32,
+          "spin": 3
+        }
+      ],
+      "sounds": [
+        [
+          0.1,
+          "swish"
+        ]
+      ]
+    },
+    {
+      "cam": "medium",
+      "focus": "$b",
+      "sec": 1,
+      "actors": {
+        "$b": {
+          "do": "catch",
+          "hold": "$item",
+          "mood": "determined"
+        }
+      }
+    }
+  ],
+  "intercept": [
+    {
+      "actors": {
+        "$a": {
+          "do": "lunge",
+          "at": [
+            -1.7,
+            0
+          ],
+          "to": [
+            -0.65,
+            0
+          ],
+          "yaw": 68,
+          "hold": "sword"
+        },
+        "$b": {
+          "do": "parry",
+          "at": [
+            0.65,
+            0
+          ],
+          "yaw": -68,
+          "hold": "shield"
+        }
+      },
+      "fx": [
+        {
+          "type": "sparks",
+          "from": [
+            0,
+            1.13,
+            0.2
+          ],
+          "at": 0.52
+        }
+      ],
+      "cam": "wide",
+      "move": "dutch",
+      "power": 0.5,
+      "sec": 1.4,
+      "react": true
+    },
+    {
+      "actors": {
+        "$a": {
+          "do": "stagger"
+        },
+        "$b": {
+          "do": "uppercut"
+        }
+      },
+      "sec": 1,
+      "cam": "low",
+      "move": "handheld",
+      "react": true
+    }
+  ],
+  "lift_out": [
+    {
+      "cam": "track",
+      "sec": 1.32,
+      "focus": "$a",
+      "actors": {
+        "$a": {
+          "do": "sprint",
+          "at": [
+            -2.62,
+            0
+          ],
+          "to": [
+            -0.52,
+            0
+          ]
+        },
+        "$b": {
+          "do": "kneel",
+          "mood": "crying",
+          "at": [
+            0.51,
+            0
+          ],
+          "settled": true
+        }
+      },
+      "react": true
+    },
+    {
+      "cam": "push",
+      "sec": 1.73,
+      "zoom": 0.85,
+      "actors": {
+        "$a": {
+          "do": "haul",
+          "yaw": 63
+        },
+        "$b": {
+          "do": [
+            "kneel",
+            "reach"
+          ],
+          "mood": "hopeful",
+          "yaw": -63,
+          "settled": true
+        }
+      },
+      "sounds": [
+        [
+          0.68,
+          "rise"
+        ]
+      ]
+    },
+    {
+      "cam": "wide",
+      "sec": 1.6,
+      "actors": {
+        "$a": {
+          "do": "brace",
+          "mood": "determined"
+        },
+        "$b": {
+          "do": "guard",
+          "mood": "relieved"
+        }
+      },
+      "fx": [
+        {
+          "type": "shield_dome",
+          "radius": 1.78,
+          "width": 0.024,
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "gate": [
+    {
+      "cam": "wide",
+      "sec": 1.6,
+      "actors": {
+        "$who": {
+          "do": "cast",
+          "at": [
+            0,
+            0
+          ]
+        }
+      },
+      "fx": [
+        {
+          "type": "portal",
+          "from": "$who",
+          "radius": 1.72
+        }
+      ]
+    },
+    {
+      "world": "$place",
+      "cam": "high",
+      "sec": 1.24,
+      "actors": {
+        "$who": {
+          "do": "land",
+          "force": 1.5
+        }
+      },
+      "react": true
+    }
+  ],
+  "pursuit": [
+    {
+      "sec": 1.4,
+      "cam": "track",
+      "move": "chase",
+      "focus": "$a",
+      "actors": {
+        "$a": {
+          "do": "sprint",
+          "at": [
+            -2,
+            0
+          ],
+          "to": [
+            1.7,
+            0
+          ]
+        },
+        "$b": {
+          "do": "sprint",
+          "at": [
+            -3.25,
+            -0.6
+          ],
+          "to": [
+            0.44,
+            -0.6
+          ]
+        }
+      },
+      "react": true
+    },
+    {
+      "sec": 1.23,
+      "cam": "low",
+      "focus": "$a",
+      "followHeight": true,
+      "actors": {
+        "$a": {
+          "do": "long_jump",
+          "at": [
+            -1.3,
+            0
+          ],
+          "to": [
+            1.3,
+            0
+          ],
+          "height": 1.33
+        }
+      },
+      "react": true
+    }
+  ],
+  "counter": [
+    {
+      "cam": "low",
+      "sec": 1.37,
+      "actors": {
+        "$a": {
+          "do": "guard",
+          "at": [
+            -0.77,
+            0
+          ]
+        },
+        "$b": {
+          "do": "whirlwind",
+          "at": [
+            0.77,
+            0
+          ],
+          "hold": "sword"
+        }
+      },
+      "react": true,
+      "move": "rise"
+    },
+    {
+      "cam": "wide",
+      "sec": 1.3,
+      "actors": {
+        "$a": {
+          "do": "dodge"
+        },
+        "$b": {
+          "do": "skid",
+          "to": [
+            1.73,
+            0
+          ]
+        }
+      },
+      "fx": [
+        {
+          "type": "dust",
+          "from": "$b"
+        },
+        {
+          "type": "ink_wipe",
+          "at": 1,
+          "sec": 0.3
+        }
+      ]
+    }
+  ]
 }

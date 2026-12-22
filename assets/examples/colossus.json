@@ -1,0 +1,20 @@
+{
+  "title": "Stonebreaker",
+  "world": "temple",
+  "cast": {
+    "hero": "Zia",
+    "beast": {
+      "boss": "Kiln",
+      "size": 4.7,
+      "rage": "ff3399"
+    }
+  },
+  "battle": {
+    "hero": "hero",
+    "boss": "beast",
+    "weapon": "hammer",
+    "combo": "duel",
+    "tempo": 1.12,
+    "force": 2
+  }
+}

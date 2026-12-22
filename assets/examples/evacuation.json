@@ -1,0 +1,42 @@
+{
+  "title": "Through the breach",
+  "world": "rift",
+  "cast": {
+    "Zia": "Zia",
+    "Kest": "Kest",
+    "Brass": {
+      "lead": "Brass",
+      "size": 2.56
+    }
+  },
+  "storyBeats": [
+    {
+      "beat": "giant",
+      "who": "Brass",
+      "pose": {
+        "at": [
+          0,
+          0
+        ],
+        "force": 2.3
+      },
+      "caption": "MOVE!"
+    },
+    {
+      "use": "lift_out",
+      "a": "Zia",
+      "b": "Kest"
+    },
+    {
+      "use": "gate",
+      "who": "Kest",
+      "place": "grove"
+    },
+    {
+      "use": "celebrate",
+      "a": "Zia",
+      "b": "Kest",
+      "title": "SAFE"
+    }
+  ]
+}

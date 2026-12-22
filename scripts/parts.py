@@ -14,23 +14,52 @@ def smooth(v):
 def lerp(a,b,u):
     return tuple(x+(y-x)*u for x,y in zip(a,b))
 class Draw:
-    def __init__(self):self.ops=[]
+    def __init__(self):self.ops=[];self.stack=[];self.joints={}
     @contextmanager
     def at(self,p=(0,0,0),yaw=0,pitch=0,roll=0,size=1):
         self.ops.extend((1,*p,yaw,pitch,roll,size))
+        self.stack.append((p,yaw,pitch,roll,size))
         yield
+        self.stack.pop()
         self.ops.append(2)
     def box(self,p,d,c,r=.22,m=0):self.ops.extend((3,*p,*d,c,r,m))
     def ball(self,p,d,c,m=0):self.box(p,d,c,1,m)
     def link(self,p,q,w,c,m=0):self.ops.extend((4,*p,*q,w,c,m))
     def arc(self,p,q,r,w,c):self.ops.extend((5,*p,*q,*r,w,c))
+    def facet(self,a,b,c,color):self.ops.extend((8,*a,*b,*c,color))
     def star(self,p,w,c):self.ops.extend((6,*p,w,c))
     def hand(self,p,c):self.ops.extend((7,*p,c))
 
-PROPS='crystal lantern key gift sword flower wand coin book heart star planet cup shield cake'.split()
+PROPS='crystal lantern key gift sword flower wand coin book heart star planet cup shield cake axe hammer staff compass potion scroll torch parcel'.split()
 def prop(d,name,c=gold,t=0):
     b=d.box
-    if name=='crystal':
+    if name in ('axe','hammer','torch','staff'):
+        b((0,.12,0),(.067,.89,.067),0x583340)
+        for h in [-.24,.29]:b((0,h,0),(.085,.056,.085),gold)
+        if name=='axe':
+            with d.at((.111,.435,0),roll=.785):b((0,0,0),(.273,.273,.078),c,.24,.68)
+        if name=='hammer':
+            b((0,.46,0),(.465,.273,.206),ink,.22,.58)
+            for i in [-1,1]:b((i*.204,.46,0),(.078,.29,.212),c,.24,.71)
+        if name=='torch':
+            for j in range(5):d.ball((.056*sin(t*9-j),.53+j*.056,0),(.175-j*.033,.166,.116),gold if j%2 else 0xff5622,-1.6)
+        if name=='staff':
+            d.ball((0,.64,0),(.211,)*3,c,-1.5);d.star((0,.64,.11),.133,ivory)
+    elif name=='potion':
+        d.ball((0,0,0),(.27,.304,.27),c,-1.2)
+        b((0,.165,0),(.098,.12,.098),ivory);b((0,.236,0),(.123,.072,.123),0x98492c)
+    elif name=='scroll':
+        b((0,0,0),(.332,.411,.049),ivory)
+        for i in [-1,1]:b((0,i*.203,0),(.405,.071,.072),gold,.77)
+        d.star((0,0,.038),.098,c)
+    elif name=='compass':
+        d.ball((0,0,0),(.35,.35,.088),gold,.65)
+        d.ball((0,0,.042),(.29,.29,.054),ink)
+        with d.at(roll=.5):b((0,0,.078),(.038,.254,.038),c)
+    elif name=='parcel':
+        b((0,0,0),(.41,.29,.32),0xb8713e);b((0,0,0),(.035,.306,.334),ivory)
+        b((0,0,.164),(.406,.037,.013),ivory)
+    elif name=='crystal':
         for a in [-.45,0,.45]:
             with d.at(roll=a):b((0,.11,0),(.115,.42,.12),c,.12,-1.35)
     elif name=='lantern':
@@ -93,6 +122,10 @@ def prop(d,name,c=gold,t=0):
 
 # sky, zenith, ground, paving, accent
 WORLDS={
+ 'temple':(0xeab66b,0x4e1942,0x6c5155,1,0xffae3c),
+ 'rift':(0x554583,0x090c30,0x2c234e,1,0x63faff),
+ 'grove':(0x448f89,0x13214c,0x1d4351,0,0x5bffd1),
+ 'arena':(0xf59b66,0x573850,0x805744,2,0xff4a39),
  'forest':(0x99d7c5,0x125f79,0x356456,0,0x76ffe0),
  'snow':(0xffcc99,0x747ccc,0xaabfda,0,0xb6faff),
  'desert':(0xffbd62,0x8c3664,0xcc8050,0,0xffdb81),
@@ -103,9 +136,39 @@ WORLDS={
  'bakery':(0xf7ad80,0x975146,0x8d5146,2,0xffce7d),
  'lab':(0x578ac3,0x142458,0x344060,1,0x49edff),
  'meadow':(0xfeefb2,0x3a9ddd,0x689746,0,0xffcd56)}
+# Preserve the original preset index order for offline catalogs.
+for _name in ('temple','rift','grove','arena'):
+    WORLDS[_name]=WORLDS.pop(_name)
 @lru_cache(32)
 def terrain(world,seed):
     d=Draw();r=Random(seed);b=d.box;c=WORLDS[world][-1]
+    if world in ('temple','rift','grove','arena'):
+        for j in range(25):
+            x=(j-12)*.78;z=r.uniform(-10,-6)
+            if world=='grove':
+                h=r.uniform(.85,4.2)
+                b((x,h*.5,z),(.24,h,.24),0x214645,.89)
+                d.ball((x,h,z),(1.41,.79,1.42),0x207e83)
+                for i in [-1,0,1]:d.ball((x+.39*i,h-.18,z+.58),(.104,)*3,c,-1.45)
+            elif world=='rift':
+                with d.at((x,-.48,z),roll=r.uniform(-.48,.48),size=r.uniform(2,9)):prop(d,'crystal',r.choice([0x622c89,0x2d4473,0x3c8c97]))
+            elif world=='arena':
+                for level in range(5):
+                    b((x,level*.58,z-level*.41),(.81,.57,1),0x663238)
+                    b((x,level*.58+.23,z-level*.41+.52),(.81,.066,.088),c,.15,-1.2)
+        for j in range(-3,4):
+            x=j*2.58
+            if world=='temple':
+                for k in range(9):b((x,k*.52,-5.55),(.78,.514,.78),0x5e4352,.15)
+                for k in [0,3.95]:b((x,k,-5.55),(1.02,.24,1.02),gold)
+                b((x,4.48,-5.55),(2.6,.462,1.24),0x782f3d)
+                b((x+.81,2.94,-5.59),(.688,2.63,.069),0xc62b29)
+                d.star((x+.81,2.7,-5.51),.287,c)
+            if world in ('temple','arena'):
+                with d.at((x+1.17,.79,-3.7),size=2.53):prop(d,'torch',c)
+            if world=='rift':
+                for k in range(28):d.star((x+r.random()*2,r.random()*7,-8),.014+r.random()*.024,ivory)
+        return d.ops
     if world in ('forest','snow','desert','harbor','meadow'):
         d.ball((-3,4,-11),(2,2,2),0xffdc95,-1.25)
         for k in range(15):

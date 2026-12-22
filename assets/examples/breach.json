@@ -1,0 +1,38 @@
+{
+  "title": "The Last Shield",
+  "world": "rift",
+  "cast": {
+    "R": "Rune",
+    "K": "Kest",
+    "B": "Cinderwing"
+  },
+  "battle": {
+    "hero": "R",
+    "ally": "K",
+    "boss": "B",
+    "combo": [
+      {
+        "moveId": "arrival",
+        "caption": "THE LAST SHIELD"
+      },
+      "mark",
+      {
+        "moveId": "resolve",
+        "caption": "MY TURN."
+      },
+      "crush",
+      "breath",
+      {
+        "moveId": "assist",
+        "caption": "THE CORE!"
+      },
+      "vault",
+      "break_core",
+      "fall",
+      {
+        "moveId": "relief",
+        "caption": "YOUR TURN."
+      }
+    ]
+  }
+}

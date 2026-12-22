@@ -14,8 +14,8 @@ def key_prompt():
     root.withdraw()
     root.attributes('-topmost',True)
     try:
-        return (simpledialog.askstring('Staring Contest | Gemini TTS',
-          'Enter Gemini API key for 11 voice lines. Used in memory only.\nOnly sent to generativelanguage.googleapis.com.',show='*',parent=root) or '').strip()
+        return (simpledialog.askstring('Vertical Story Director | Gemini TTS',
+          f'Enter Gemini API key for {len(lines)} voice lines. Used in memory only.\nOnly sent to generativelanguage.googleapis.com.',show='*',parent=root) or '').strip()
     finally:root.destroy()
 def api(key,path,data=None):
     for attempt in range(3):

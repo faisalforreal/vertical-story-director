@@ -1,10 +1,14 @@
 # Studio parts list
 
+For giant enemies, aerial attacks and complete fight sequences, see [boss fights](bosses.md).
+
+See [crew and beats](ensemble.md) for the four recurring leads, additional actions, expressions, sets, props, camera and voice timing options. See [parametric effects](vfx.md) for VFX. This page describes the original primitives, all of which remain available.
+
 Use `python scripts/studio.py NAME OUTPUT --preview` with an example name (orbit, spring, party, harbor, visitor) or a JSON path. Run from the checkout or resolve the script path first. Write outside the checkout. --check validates the story without rendering. --preview produces a sheet, captions.json and master.wav. --draft produces a smaller movie. The output includes episode.json with blocks expanded. Use the original input for revisions.
 
 ## Choose a block
 
-The [block library](../assets/blocks.json) contains eight reusable sequences. Each row is one object in shots. Pass cast names for who, a and b. Blocks can be used repeatedly with different parameters.
+The [block library](../assets/blocks.json) contains fourteen reusable sequences. The eight original sequences are listed below. Each row is one object in shots. Pass cast names for who, a and b. Blocks can be used repeatedly with different parameters.
 
 | use | Other keys | Result |
 | --- | --- | --- |

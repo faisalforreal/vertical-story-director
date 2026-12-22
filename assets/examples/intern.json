@@ -1,0 +1,14 @@
+{
+ "title":"First day on the wall", "world":"temple", "music":0.24,
+ "fitVoice":true,"syncCaptions":true,
+ "cast":{"Zia":"Zia","Kest":"Kest","Rune":"Rune","Brass":{"lead":"Brass","size":1.61}},
+ "storyBeats":[
+  {"beat":"establish","who":"Brass","pose":{"at":[0.85,0],"do":"guard"},"with":{"Kest":{"do":"recoil","at":[-0.9,0],"mood":"terrified"}},"sec":1.33,"crowd":6,"caption":"INCOMING!","move":"top_drop","fx":[{"type":"meteor","from":[0,0,-1],"height":5,"radius":1.1,"speed":0.44,"width":0.293,"color":"ff4812"}]},
+  {"beat":"pursuit","who":"Zia","pose":{"at":[-2.15,0],"to":[1.8,0],"force":1.45},"sec":1.13,"caption":"RUN!","fx":[{"type":"ink_wipe","at":0.89,"sec":0.24}]},
+  {"beat":"answer","who":"Rune","pose":{"at":[0,0],"mood":"smug"},"say":"Okay.","sampleTake":7,"music":0,"delay":0.08,"sec":1,"move":"crash_zoom","power":0.46},
+  {"beat":"vault","who":"Rune","pose":{"at":[-1.48,0],"to":[0,0],"height":1.05,"force":1.65},"followHeight":true,"angle":0,"aim":[0,1.4,0],"sec":1.33,"zoom":0.82,"fx":[{"type":"sigil","from":[0,0],"at":0.83,"radius":1.3}]},
+  {"cam":"wide","aim":[0,1.92,0],"zoom":0.86,"sec":1.73,"actors":{"Rune":{"do":"brace","mood":"determined","force":1.75}},"move":"rise","power":0.76,"fx":[{"type":"shield_dome","from":"Rune","radius":1.91,"count":4,"width":0.025},{"type":"meteor","from":[0,3.01,0],"height":2.5,"radius":1.06,"width":0.292,"speed":1.45},{"type":"impact","at":0.77,"sec":0.1},{"type":"sparks","from":[0,3,0],"at":0.76},{"type":"ground_cracks","from":"Rune","at":0.78}]},
+  {"beat":"question","who":"Brass","pose":{"at":[0,0]},"say":"What... are you?","sampleTake":8,"delay":0.12,"music":0.06,"cam":"push","sec":1.7},
+  {"beat":"return","who":"Rune","pose":{"do":"salute","mood":"wink","at":[0,0]},"with":{"Zia":{"at":[-1.1,0],"do":"cheer"},"Kest":{"at":[1.1,0],"do":"dance"}},"crowd":7,"crowdAction":"wave","sec":1.87,"zoom":1.17,"caption":"THE NEW INTERN.","fx":["confetti"],"sounds":[[0.08,"bell"]]}
+ ]
+}

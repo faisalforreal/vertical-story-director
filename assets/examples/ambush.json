@@ -1,0 +1,16 @@
+{
+  "title": "Three Heads",
+  "world": "grove",
+  "cast": {
+    "lead": "Brass",
+    "partner": "Kest",
+    "snake": "Gravetide"
+  },
+  "battle": {
+    "hero": "lead",
+    "boss": "snake",
+    "ally": "partner",
+    "combo": "ambush",
+    "weapon": "axe"
+  }
+}

@@ -1,11 +1,19 @@
 ---
 name: vertical-story-director
-description: Write, animate, voice, render and review original vertical 3D shorts and Reels on Windows. Assemble stories from reusable cast, worlds, action sequences, props, camera moves, Gemini voices, captions and effects. Use for new episodes or faithful replay of Staring Contest.
+description: Write, animate, voice, render and review original vertical 3D shorts and Reels on Windows. Assemble stories from reusable anime-style leads, giant monster battles, worlds, action sequences, props, camera moves, Gemini voices, captions and effects. Use for new episodes or faithful replay of Staring Contest.
 ---
 
 # Vertical Story Director
 
 Turn the brief into a finished MP4. For a new story use **studio.py**. Resolve its absolute path beside this file under scripts. Keep the story and output in the user's workspace outside this skill. Use the old [replay workflow](references/replay.md) only for Staring Contest.
+
+## Monster battles
+
+Start with [the roster](assets/monsters.jpg), [the fight guide](references/bosses.md) and [example frames](assets/battle.jpg). Run `python scripts/studio.py breach ../fight01 --captions` from the checkout for a complete offline fight. For a new episode copy [breach](assets/examples/breach.json), change the cast and world, then pick a combo or put dialogue shots between attacks. Use [colossus](assets/examples/colossus.json) for a duel or [ambush](assets/examples/ambush.json) for a rescue. Inspect contact and scale before delivery.
+
+## New episodes
+
+For reusable heroes and beat-driven direction, read [the ensemble guide](references/ensemble.md). Start with [four leads](assets/leads.jpg) and [effects sheet](assets/effects.jpg). For the smallest working voiced example run `python scripts/studio.py intern ../first-day` from the skill root with a fresh output path. It uses cached Gemini takes and works offline. Copy [the recipe](assets/examples/intern.json), change the plot and remove sampleTake for new dialogue. Keep the same lead IDs across stories. [Coverage and limitations](references/coverage.md) distinguish new components from variants.
 
 ## Fast path
 

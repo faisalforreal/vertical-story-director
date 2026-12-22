@@ -1,7 +1,7 @@
 """Compile shot descriptions to independent, seekable frames."""
 from players import *
 from array import array
-import math,re
+import math,re,kinetics,vfx,score,encounters
 CAMERAS={'wide':(1.05,5.6,.13),'low':(1.08,3.98,-.19),'high':(.74,5.6,.91),
  'close':(1.56,1.64,.018),'eyes':(1.65,1.16,0),'medium':(1.28,2.87,.048),
  'push':(1.34,3.43,.04),'orbit':(1.05,4.86,.17),'track':(1.04,3.87,.12),
@@ -14,6 +14,12 @@ def check(value,why):
 def bounded(value,lo,hi):
     return type(value) in (int,float) and math.isfinite(value) and lo<=value<=hi
 def controls(part,tag):
+    pose=part.get('pose',{})
+    check(isinstance(pose,dict) and not set(pose)-{'left','right','lean','roll','nod','turn','sink','blink'},tag+'unknown pose control')
+    for k,val in pose.items():
+        if k in ('left','right'):check(isinstance(val,list) and len(val)==3 and all(bounded(v,-1.5,1.5) for v in val),tag+'invalid hand position')
+        elif k=='blink':check(type(val)==bool,tag+'blink is boolean')
+        else:check(bounded(val,0,.23) if k=='sink' else bounded(val,-70,70),tag+'pose outside limits')
     for key,lo,hi in [('gaze',-1,1),('propSize',.05,5),('yaw',-360,360)]:
         if key in part:check(bounded(part[key],lo,hi),tag+f'{key} must be numeric in [{lo}, {hi}]')
 def rgb(c):
@@ -36,7 +42,7 @@ def sequence(actor,duration,tag):
         end=start+w/sum(weights)
         check((end-start)*(duration-1)>=1,tag+'sub-action is shorter than one frame')
         controls(part,tag)
-        check(set(part)<=set('do weight mood hold propSize gaze tint settled'.split()) and part.get('do') in ACTIONS,tag+'invalid sub-action')
+        check(set(part)<=set('do weight mood hold propSize gaze tint settled pose'.split()) and part.get('do') in ACTIONS,tag+'invalid sub-action')
         if 'tint' in part:part={**part,'tint':rgb(part['tint'])}
         if 'hold' in part:check(part['hold'] in [None,*PROPS],tag+'unknown held prop')
         if 'mood' in part:check(part['mood'] in MOODS,tag+'unknown emotion')
@@ -52,9 +58,10 @@ def substitute(value,bindings):
 
 def expand(doc,library=None):
     """Short form and full shots share one compiler."""
-    doc=dict(doc)
+    doc=dict(score.plan(encounters.plan(doc)))
+    check(bounded(doc.get('masterGain',1),0,1),'masterGain must be between 0 and 1')
     check(bounded(doc.get('bpm',168),1,600),'Invalid bpm')
-    doc['cast']={k:({'type':s} if isinstance(s,str) else s) for k,s in doc['cast'].items()}
+    doc['cast']={k:rig.resolve(s) for k,s in doc['cast'].items()}
     blocks={**(library or {}),**doc.get('blocks',{})}
     groups=[]
     for item in doc['shots']:
@@ -99,10 +106,10 @@ def compile_story(doc):
         check(s['type'] in LOOKS,name+' has unknown type')
         controls(s,name+' ')
         positions[name]=point(s.get('at',[(j-(len(cast)-1)/2)*1.32,0]))
-        for key in ['skin','hair','coat','accent']:
+        for key in ['skin','hair','coat','accent','rage']:
             if key in s:rgb(s[key])
         check(outfit(s)[4] in {v.split()[-1] for v in PRESETS.values()},'Unknown style')
-        for key in ['size','head','build']:check(.35<=s.get(key,1)<=2.6,'Bad proportions')
+        for key in ['size','head','build']:check(.35<=s.get(key,1)<=(6 if key=='size' and s.get('boss') else 2.6),'Bad proportions')
         check(s.get('mood','calm') in MOODS,'Unknown mood')
     world=doc.get('world','forest')
     prior={}
@@ -112,6 +119,8 @@ def compile_story(doc):
         world=shot.get('world',world);check(world in WORLDS,tag+'unknown world')
         speaker=shot.get('speaker')
         cam=shot.get('cam','medium' if speaker else 'wide')
+        check(shot.get('move') in [None,*vfx.MOVES] and bounded(shot.get('power',1),0,2),tag+'invalid camera move or power')
+        check(shot.get('crowdType',LOOKS[0]) in LOOKS,tag+'unknown crowd type')
         check(cam in CAMERAS,tag+'unknown camera')
         for key in ('roll','angle'):check(bounded(shot.get(key,0),-360,360),tag+'invalid '+key)
         check(type(shot.get('seed',7))==int,tag+'seed must be an integer')
@@ -120,12 +129,18 @@ def compile_story(doc):
         check(.45<=shot.get('zoom',1)<=2 and 0<=shot.get('delay',0)*30<duration-4,tag+'invalid zoom or dialogue delay')
         check(shot.get('crowdAction','idle') in ACTIONS,tag+'unknown crowd action')
         check(0<=shot.get('music',doc.get('music',.22))<=1,tag+'music must be between 0 and 1')
+        score.cues(shot,duration)
         players={}
         for name,a in shot.get('actors',{}).items():
             check(name in cast,tag+'unknown actor '+name)
             a={'do':a} if isinstance(a,str) else a.copy()
             controls(a,tag)
-            check(isinstance(a.get('do'),list) or a.get('do','idle') in ACTIONS,tag+'unknown action')
+            check(bounded(a.get('force',1),.1,3) and bounded(a.get('height',1),.2,4),tag+'invalid force or height')
+            if cast[name].get('boss'):
+                check(a.get('phase',1) in [1,2] and a.get('side',-1) in [-1,1],tag+'bad phase or side')
+                check(a.get('do','idle') in ['idle',*rig.beasts.MOVES],tag+'unknown monster action')
+                if 'target' in a:point(a['target'])
+            else:check(isinstance(a.get('do'),list) or a.get('do','idle') in ACTIONS,tag+'unknown action')
             check(a.get('mood','calm') in MOODS,tag+'unknown mood')
             check(a.get('hold') in [None,*PROPS],tag+'unknown prop')
             if 'tint' in a:a['tint']=rgb(a['tint'])
@@ -159,6 +174,7 @@ def compile_story(doc):
         focus=shot.get('focus',speaker if speaker in players and cam not in ('wide','orbit','high','pull') else None)
         if focus is not None:check(focus in players,tag+'focus absent')
         check(type(shot.get('crowd',0))==int and 0<=shot.get('crowd',0)<=30,tag+'crowd out of range')
+        check(shot.get('crowdMood','calm') in MOODS and bounded(shot.get('reactAt',0),0,duration/30),tag+'invalid crowd mood or cue')
         for key in ('sky','zenith','floor'):
             if key in shot:rgb(shot[key])
         for ob in shot.get('props',[]):
@@ -166,13 +182,22 @@ def compile_story(doc):
             check(bounded(ob.get('size',1),.01,20) and all(bounded(ob.get(k,0),-100,100) for k in ('spin','arc')),tag+'invalid prop controls')
             point(ob['at']);point(ob.get('to',ob['at']));rgb(ob.get('color','ffbe43'))
         fx=[]
-        for item in shot.get('fx',[]):
+        generated=list(kinetics.triggers(players,duration)) if shot.get('react',doc.get('react',False)) else []
+        for item in list(shot.get('fx',[]))+generated:
             e={'type':item} if isinstance(item,str) else item.copy()
-            check(e['type'] in FX,tag+'unknown fx')
+            check(e['type'] in FX or e['type'] in vfx.PRESETS,tag+'unknown fx')
+            if e['type'] in vfx.PRESETS:
+                e=vfx.configure(e)
+                e['color2']=rgb(e['color2'])
+            if e['type']=='trail':check(isinstance(e.get('from'),str),tag+'trail requires actor')
+            for key,endpoint in [('bone','from'),('targetBone','to')]:
+                if key in e:check(e[key] in kinetics.JOINTS and isinstance(e.get(endpoint),str),tag+'invalid socket')
             for k in ['from','to']:
                 if k in e:
                     if isinstance(e[k],str):check(e[k] in players,tag+'effect actor absent')
                     else:point(e[k])
+            for joint,ref in [('bone','from'),('targetBone','to')]:
+                if e.get(joint) in ('core','tail'):check(cast[e[ref]].get('boss'),tag+'requires monster socket')
             e['color']=rgb(e.get('color','5bfaff'))
             e['start']=round(30*e.get('at',0))
             e['length']=round(30*e.get('sec',.18 if e['type']=='impact' else duration/30-e.get('at',0)))
@@ -230,8 +255,7 @@ def build(doc,slot,f,mouth):
     sh=slot['shot'];u=f/(slot['n']-1);frame=slot['start']+f;t=frame/30
     world=slot['world'];d=Draw();positions={};cast=doc['cast']
     for name,(a,start,end) in slot['actors'].items():
-        v=u if a.get('do') in ('walk','run','sneak') else smooth(u)
-        positions[name]=(*lerp(start,end,v),cast[name].get('size',1))
+        positions[name]=(*kinetics.pivot(slot,name,f),cast[name].get('size',1))
     focus=slot['focus'];cam=slot['cam']
     x,y,z,s=positions.get(focus,(0,0,0,1))
     h,dist,pitch=CAMERAS[cam]
@@ -240,9 +264,15 @@ def build(doc,slot,f,mouth):
         dist=max(dist,max(abs(q[0]-aim[0])*2.9+q[3]*2.11 for q in positions.values()))
     yaw=sh.get('angle',0)*pi/180+(.87*(smooth(u)-.5) if cam=='orbit' else 0)
     dist*=s*(1-(.47 if cam=='push' else -.95 if cam=='pull' else .055)*smooth(u))/sh.get('zoom',1)
+    if sh.get('followHeight') and focus:
+        aa,phase=rig.local(slot['actors'][focus][0],u)
+        aim=(aim[0],aim[1]+rig.altitude(aa,phase)*.71,aim[2])
     active=[(e,(f-e['start'])/e['length']) for e in slot['fx'] if e['start']<=f<e['start']+e['length']]
     shake=sum((1-v)*.067 for e,v in active if e['type']=='impact')
     camera=[*aim,yaw+shake*sin(f*3),pitch+shake*cos(f*2),dist,1.13,sh.get('roll',0)*pi/180+shake]
+    if sh.get('move'):
+        vel=tuple((x-y)*30 for x,y in zip((x,y,z),kinetics.pivot(slot,focus,max(0,f-1)))) if focus else (0,0,0)
+        vfx.move(camera,sh['move'],u,t,sh.get('power',1),vel)
     shadows=[(px,0,pz,.55*sc**2) for px,py,pz,sc in positions.values()]
     light=[0,1,0,0,0,1,0,0]
     for e,v in active:
@@ -254,17 +284,21 @@ def build(doc,slot,f,mouth):
     count=sh.get('crowd',0)
     for j in range(count):
         q=(j%10-(min(count,10)-1)*.5)*.93
-        person(d,{'type':LOOKS[(j*7+2)%len(LOOKS)],'size':.7},{'do':sh.get('crowdAction','idle')},(q,0,-2.35-j//10*.98),t+j,u,0,j)
+        delay=round(30*sh.get('reactAt',0))+(j%5 if 'reactAt' in sh else 0)
+        response={'do':sh.get('crowdAction','idle'),'mood':sh.get('crowdMood','calm')} if f>=delay else {}
+        person(d,{'type':sh.get('crowdType',LOOKS[(j*7+2)%len(LOOKS)]),'size':.7},response,(q,0,-2.35-j//10*.98),t+j,max(0,f-delay)/max(1,slot['n']-1-delay),0,j)
     for j,(name,(a,start,end)) in enumerate(slot['actors'].items()):
         v=u
         if '_parts' in a:
             lo,hi,part=next((p for p in a['_parts'] if u<p[1]),a['_parts'][-1])
             a=part;v=min(1,(u-lo)/(hi-lo))
+        if name==sh.get('speaker'):
+            a={**a,'mouthKey':score.pose(sh,f)}
         person(d,cast[name],a,positions[name][:3],t,v,mouth if name==sh.get('speaker') else 0,j)
     for ob in sh.get('props',[]):
         p=point(ob['at']);v=smooth(u);x,y,z=lerp(p,point(ob.get('to',p)),v)
         with d.at((x,y+ob.get('arc',0)*4*u*(1-u),z),yaw=t*ob.get('spin',0),size=ob.get('size',1)):
             prop(d,ob['type'],rgb(ob.get('color','ffbe43')),t)
-    for e,v in active:effect(d,e,positions,v,t)
+    kinetics.emit(d,slot,cast,positions,f,active,light,t,effect)
     palette=[rgb(sh[k]) if k in sh else col for k,col in zip(('sky','zenith','floor'),WORLDS[world])]
     return array('f',[frame,*camera,*palette,WORLDS[world][3],*light,len(shadows),*(q for p in shadows for q in p),*d.ops,0])

@@ -1,0 +1,54 @@
+{
+  "Zia": {
+    "type": "explorer",
+    "signature": "comet",
+    "skin": "a65236",
+    "hair": "301128",
+    "coat": "d43d22",
+    "accent": "ffce4c",
+    "size": 1,
+    "build": 0.92,
+    "head": 1.02,
+    "voice": "Kore",
+    "direction": "quick witted fearless courier, warm energetic woman"
+  },
+  "Kest": {
+    "type": "fox",
+    "signature": "frost",
+    "skin": "ffdeb4",
+    "hair": "345086",
+    "coat": "205781",
+    "accent": "55f4db",
+    "size": 0.84,
+    "head": 1.12,
+    "build": 0.95,
+    "voice": "Puck",
+    "direction": "young quick excitable scout with a nervous laugh"
+  },
+  "Rune": {
+    "type": "scholar",
+    "signature": "moon",
+    "skin": "f5ad79",
+    "hair": "271944",
+    "coat": "4f2582",
+    "accent": "e4a7ff",
+    "size": 1.1,
+    "build": 0.86,
+    "cape": true,
+    "voice": "Iapetus",
+    "direction": "wry, dry and unhurried inventor with a low soft voice"
+  },
+  "Brass": {
+    "type": "robot",
+    "signature": "forge",
+    "skin": "844433",
+    "hair": "281833",
+    "coat": "183848",
+    "accent": "ff9741",
+    "size": 1.28,
+    "build": 1.34,
+    "head": 0.93,
+    "voice": "Algenib",
+    "direction": "protective gentle giant with a deep textured voice"
+  }
+}
