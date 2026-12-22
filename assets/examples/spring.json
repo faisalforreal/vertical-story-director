@@ -1,0 +1,15 @@
+{
+ "title":"The first flower","world":"snow",
+ "cast":{"June":{"type":"witch","at":[-0.8,0],"voice":"Kore","coat":"642345"},
+ "Flint":{"type":"fox","at":[0.76,0],"voice":"Puck","size":0.82}},
+ "shots":[
+  {"sec":1.7,"cam":"wide","actors":{"June":{"do":"walk","at":[-2,0],"to":[-0.8,0]},"Flint":{"do":"kneel","mood":"sad"}},"fx":["snow"],"caption":"THREE YEARS OF WINTER"},
+  {"sec":1.9,"cam":"close","actors":{"Flint":{"mood":"sad","do":"talk"}},"speaker":"Flint","say":"Will spring ever come?"},
+  {"sec":1.4,"cam":"low","actors":{"June":{"do":"lift","hold":"wand","mood":"focused"}},"focus":"June","fx":["snow"],"sounds":[[0,"rise"]]},
+  {"sec":1.5,"cam":"wide","actors":{"June":{"do":"cast","hold":"wand"},"Flint":{"do":"recoil","mood":"scared"}},"fx":[{"type":"lightning","from":"June","to":[0,0,0.5],"at":0.26},{"type":"sparks","from":[0,0,0.5],"at":0.53}]},
+  {"sec":1.25,"cam":"high","actors":{"June":"block","Flint":"jump"},"fx":[{"type":"ring","from":[0,0,0.5]},{"type":"impact","at":0.28}]},
+  {"sec":1.6,"world":"meadow","cam":"hands","aim":[0,0.48,0.5],"props":[{"type":"flower","at":[0,-0.43,0.5],"to":[0,0,0.5],"size":1.9,"color":"ff377e"}],"fx":[{"type":"magic","from":[0,0,0.5]}]},
+  {"sec":1.6,"cam":"push","actors":{"Flint":{"do":"offer","hold":"flower","mood":"happy","tint":"ff377e"}},"speaker":"Flint","say":"This one's for you."},
+  {"sec":2.2,"cam":"orbit","actors":{"June":{"do":"bow","mood":"happy","hold":"flower","tint":"ff377e"},"Flint":"dance"},"crowd":5,"crowdAction":"cheer","fx":["fireflies"],"sounds":[[0.1,"bell"]]}
+ ]
+}

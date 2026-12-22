@@ -2,7 +2,7 @@ import os,sys,subprocess as sp,time
 from pathlib import Path
 import cv2 as cv,numpy as np
 from PIL import Image,ImageDraw,ImageFont
-os.chdir(Path(__file__).parent)
+if __name__=='__main__':os.chdir(Path(__file__).parent)
 cv.setNumThreads(3)
 def pictures(frames,W):
     H=W*16//9
@@ -28,7 +28,7 @@ if __name__=='__main__' and 'raw' in sys.argv:sheet(keys,raw=True)
 from functools import lru_cache
 # Frame out is exclusive. Text is composed at the delivery size.
 import json
-cues=[c for x in json.loads(Path('story.json').read_text(encoding='utf8'))['lines'] for c in x['captions']]
+cues=[c for x in json.loads(Path('story.json').read_text(encoding='utf8'))['lines'] for c in x['captions']] if __name__=='__main__' else []
 @lru_cache(None)
 def card(text):
     caps=text.isupper()

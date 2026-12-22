@@ -1,41 +1,53 @@
 ---
 name: vertical-story-director
-description: Make, revise, voice, render and review 30-second vertical 3D fantasy comedy Reels using the Staring Contest runtime on Windows. Use for stylized characters, a crowd, Gemini speech, timed captions and a magical reversal. For arbitrary scenes or different lengths, adapt the supplied source before rendering.
+description: Write, animate, voice, render and review original vertical 3D shorts and Reels on Windows. Assemble stories from reusable cast, worlds, action sequences, props, camera moves, Gemini voices, captions and effects. Use for new episodes or faithful replay of Staring Contest.
 ---
 
 # Vertical Story Director
 
-Start with the bundled production. Keep the character acting, varied shots, location, sound design and comic timing unless the brief changes them. Do the editing and rendering yourself. Resolve the skill directory from this file. Run PowerShell in the user's project and put output outside the skill.
+Turn the brief into a finished MP4. For a new story use **studio.py**. Resolve its absolute path beside this file under scripts. Keep the story and output in the user's workspace outside this skill. Use the old [replay workflow](references/replay.md) only for Staring Contest.
 
-## One command
+## Fast path
 
-Set `$tool` to the absolute path of [scripts/reel.py](scripts/reel.py). For the standard install use the following commands.
+1. Decide what someone wants, what gets in the way and what the audience sees change. Give the last shot a visual payoff. Choose characters from the [picture catalog](assets/catalog.jpg).
+2. Write episode.json. The minimal version below uses reusable blocks. Each use expands into multiple shots. Change names, lines and objects to fit the brief. Use [the parts list](references/library.md) for other actions, sets, timing and effects.
+3. Validate and render. Inspect the pictures yourself, fix the story file as needed and deliver the result.
 
-```powershell
-$tool = "$HOME/.codex/skills/vertical-story-director/scripts/reel.py"
-python $tool ./episode-01
+```json
+{
+  "title":"A small apology",
+  "world":"forest",
+  "cast":{"Fern":"ranger","Sun":"fox"},
+  "shots":[
+    {"use":"arrive","who":"Fern"},
+    ["Sun","cry","sad","You forgot my birthday.","close",2],
+    {"use":"give","a":"Fern","b":"Sun","item":"cake","line":"You remembered!"},
+    {"use":"celebrate","a":"Fern","b":"Sun","title":"JUST IN TIME"}
+  ]
+}
 ```
 
-This rebuilds Staring Contest offline. It compiles the renderer, mixes the bundled Gemini takes, drives faces from speech, checks feet, renders 900 frames and inspects the MP4. No setup account is needed for this example. See [production notes](references/production.md) for dependencies, audio provenance and troubleshooting.
+Short shots use [name, action, emotion, line, camera, seconds, held prop]. Only the first two are required. Use null to skip optional values. Use object shots for more than one person or a moving camera target. Only listed actors appear. A location stays active until changed.
 
-## Make a fresh episode
+```powershell
+$studio = "$HOME/.codex/skills/vertical-story-director/scripts/studio.py"
+python $studio episode.json --check
+python $studio episode.json ./preview-01 --preview
+python $studio episode.json ./final-01 --gemini
+```
 
-1. Run `python $tool --new episode.json`. Edit that JSON yourself. Name the episode, write 11 lines and keep the role numbers. The table below gives the order. Use concrete, short dialogue. Leave captions absent for automatic phrase splitting. Change clothes, hair, energy colors and cameraZoom as appropriate. Keep four different voices. Default to American accents. Only use a British voice when specifically requested for a British character.
-2. Match the action. An anxious baker and an unbothered hero face an armored authority in a crowded square. The hero opens their eyes, fires a beam and acquires the giant's shadow. Make the first line explain why the last image is funny. A different example rule is “Every shadow here owes the king a tax.” The closing line could be “Bro, he owes you now.” Read [direction](references/direction.md) when changing the action. Text edits alone leave physical staging intact.
-3. Run `python $tool ./episode-02 --story episode.json --check`. Fix errors. When authorized for Gemini, run `python $tool ./episode-02 --story episode.json --gemini`. Only changed lines go to Google. Use an existing GEMINI_API_KEY or the masked local prompt. Never put keys in chat, project files or command arguments. For offline recordings replace --gemini with `--takes ./recordings` containing changed slots named 0.wav to 10.wav.
-4. Inspect reel.mp4, Review.jpg and Motion.jpg in the output. Verify the reveal, speaking faces, readability, timing and audio. Check the action against the brief. Correct problems and rerender to a fresh directory. Return the MP4 link, review sheet and limitations. Disclose whether audio was heard or only measured.
+For a checkout, set $studio to that checkout's scripts/studio.py instead. A quick offline demo is `python $studio orbit ./demo --captions`. Do not run new Gemini requests without authorization. Use GEMINI_API_KEY or the masked local dialog. No keys in JSON, chat or shell commands. Use --takes ./recordings with 0.wav, 1.wav and so on in spoken shot order for supplied speech. Use --captions for an explicit no-speech version. A preview is offline by default. A normal render includes sound, captions, mouth animation when voiced and automatic checks.
 
-| Slots | Role | Performance |
-| --- | --- | --- |
-| 0 | 0 narrator | One rule, up to nine words |
-| 1, 2 | 1 baker | Panic, then call to the hero |
-| 3 | 2 hero | One-word refusal |
-| 4 | 3 giant | Accuse over the boot impact |
-| 5 | 2 hero | Exploit a loophole |
-| 6 | 3 giant | Three terse escalating commands |
-| 7 | 2 hero | One calm word before the blast |
-| 8 | 3 giant | Stunned reaction |
-| 9 | 2 hero | Underplay the victory |
-| 10 | 1 baker | Point out the visual reversal |
+## Make it good
 
-Use --preview on a render command for a 35-frame sheet and audio first. Repeat without --preview in the same folder for the unchanged final. Save a new version when editing. Reuse unchanged custom speech via --takes with only matching recorded lines. For exact manual captions copy [the original](assets/story.json) instead of using --new. [Example contact sheet](assets/example.jpg).
+- Start with movement. Cut between context, face, detail, action and consequence. Preserve eye direction. Use silence before a turn. Let the reaction land.
+- Use the smallest changes that fit. Mix blocks with simple shots. Leave the renderer alone for supported stories. Make large visual changes by switching the set and cast. Use different voices per character and General American delivery unless the brief explicitly calls for a British character and accent.
+- Inspect Preview.jpg before a costly final. After encoding inspect Review.jpg and review.json. Check cropped hats, handoffs, feet, who is speaking, sound levels, caption timing and the final joke. Review audio when possible. Report honestly when only measured.
+- Fix issues in a fresh output folder. Reuse only matching voice takes. Return the MP4 and review links. Preserve prior versions.
+- Read [runtime and asset notes](references/production.md) for Windows dependencies and rights. The bank contains processed reference audio. Use cleared replacements for publishing. No automatic installs.
+
+## Recipes
+
+[Space adventure](assets/examples/orbit.json) · [Magic and changing seasons](assets/examples/spring.json) · [Birthday comedy](assets/examples/party.json) · [Rainy harbor with reusable blocks](assets/examples/harbor.json) · [Alien encounter with chained actions](assets/examples/visitor.json)
+
+The studio uses 30 fps and 720 × 1280. It accepts 1–300 seconds. Use --draft for 360 × 640. New geometry, physics and entirely new motions outside the parts library require extending components. Never claim exact motion capture, phoneme alignment or guaranteed physical contact.

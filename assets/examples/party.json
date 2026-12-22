@@ -1,0 +1,14 @@
+{
+ "title":"Operation Surprise",
+ "world":"bakery",
+ "cast":{"Mia":"baker","Kit":"cat","Captain":"pirate"},
+ "shots":[
+  ["Mia","sneak","focused","Don't wake the captain.","track",1.8,"cake"],
+  ["Captain","sleep","sleepy",null,"close",1.1],
+  ["Kit","reach","smug","Just one bite.","medium",1.3],
+  {"cam":"hands","aim":[0,1,0.6],"sec":0.9,"props":[{"type":"cake","at":[-0.6,1,0.5],"to":[0.4,0.2,0.7],"arc":0.5,"spin":3}],"sounds":[[0.12,"sweep"],[0.83,"slam"]]},
+  ["Captain","catch","shocked",null,"push",1.1,"cake"],
+  ["Captain","nod","smug","Breakfast?","close",1.15],
+  {"cam":"pull","sec":2,"actors":{"Mia":"cheer","Kit":"dance","Captain":{"do":"wave","hold":"cake","mood":"happy"}},"caption":"HAPPY BIRTHDAY!","crowd":4,"fx":["confetti"]}
+ ]
+}

@@ -725,6 +725,7 @@ int main(int argc,char **argv){
   #pragma omp ordered
   fwrite(s.out.data(),1,s.out.size(),stdout);
  }
+ return 0;
 }
 
 

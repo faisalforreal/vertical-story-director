@@ -1,0 +1,14 @@
+{
+ "title":"A moon for two","world":"station","music":0.16,
+ "cast":{"Pip":{"type":"robot","at":[-0.75,0],"voice":"Charon","direction":"earnest little robot"},
+         "Nova":{"type":"pilot","at":[0.75,0],"voice":"Leda","direction":"young, brave but homesick pilot"}},
+ "shots":[
+  {"sec":1.6,"cam":"orbit","actors":{"Pip":"idle","Nova":{"do":"sit","mood":"sad"}},"caption":"DAY 300 IN ORBIT"},
+  {"sec":1.7,"cam":"close","speaker":"Nova","say":"I miss the moon.","actors":{"Nova":{"do":"sit","mood":"sad"}}},
+  {"sec":1.25,"cam":"push","focus":"Pip","actors":{"Pip":{"do":"nod","mood":"focused"}},"sounds":[[0.42,"latch"]]},
+  {"sec":1.5,"world":"lab","cam":"track","focus":"Pip","actors":{"Pip":{"do":"run","at":[-2,0],"to":[1,0],"hold":"planet"}}},
+  {"sec":1.6,"world":"station","cam":"wide","actors":{"Pip":{"at":[-0.75,0],"do":"offer","hold":"planet"},"Nova":{"do":"reach","mood":"shocked"}},"speaker":"Pip","say":"I made a small one."},
+  {"sec":1.4,"cam":"close","focus":"Nova","actors":{"Nova":{"mood":"crying","do":"catch","hold":"planet"}},"sounds":[[0.1,"bell"]]},
+  {"sec":2,"cam":"pull","actors":{"Pip":{"do":"wave"},"Nova":{"do":"cheer","mood":"happy","hold":"planet"}},"fx":["confetti"],"speaker":"Nova","say":"It's exactly my size."}
+ ]
+}

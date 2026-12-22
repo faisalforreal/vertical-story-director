@@ -1,7 +1,7 @@
 """Gemini-only voicing and local re-render for Staring Contest."""
 import base64,http.client,json,os,re,subprocess,sys,time,wave
 from pathlib import Path
-os.chdir(Path(__file__).resolve().parent)
+os.chdir(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parent)
 story=json.loads(Path('story.json').read_text(encoding='utf8'))
 cast=story['cast']
 lines=[(x['role'],x['text'],x['delivery']) for x in story['lines']]

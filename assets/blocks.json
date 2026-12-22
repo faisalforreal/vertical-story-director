@@ -1,0 +1,34 @@
+{
+ "arrive":[
+  {"cam":"track","focus":"$who","sec":1.4,"actors":{"$who":{"do":"run","at":[-2.5,0],"to":[-0.78,0],"mood":"focused"}}},
+  {"cam":"close","focus":"$who","sec":0.76,"actors":{"$who":{"do":"recoil","mood":"shocked"}},"sounds":[[0.23,"rattle"]]}
+ ],
+ "reveal":[
+  {"cam":"hands","aim":[0,1,0.4],"sec":1.1,"props":[{"type":"$item","at":[0,0.77,0.4],"to":[0,1,0.4],"spin":1.7,"size":1.54}],"fx":[{"type":"magic","from":[0,0.8,0.4]}]},
+  ["$who","nod","shocked","$line","push"]
+ ],
+ "argument":[
+  ["$a","point","angry","$line","medium"],
+  ["$b","shake","smug","$reply","close"]
+ ],
+ "give":[
+  {"cam":"wide","sec":1.6,"actors":{"$a":{"do":"offer","at":[-0.69,0],"hold":"$item"},"$b":{"do":"reach","at":[0.69,0],"mood":"shocked"}}},
+  {"cam":"medium","focus":"$b","actors":{"$b":{"do":"catch","hold":"$item","mood":"happy"}},"speaker":"$b","say":"$line","sounds":[[0.12,"bell"]]}
+ ],
+ "duel":[
+  {"cam":"low","sec":1.23,"actors":{"$a":{"do":"block","at":[-0.83,0]},"$b":{"do":"lift","hold":"sword","at":[0.83,0]}},"sounds":[[0,"rise"]]},
+  {"cam":"orbit","sec":1.25,"actors":{"$a":{"do":"punch","mood":"angry"},"$b":{"do":"recoil","mood":"shocked"}},"fx":[{"type":"impact","at":0.46},{"type":"sparks","from":[0,1,0.5],"at":0.46}]},
+  {"cam":"high","sec":1.25,"actors":{"$a":"idle","$b":{"do":"fall","to":[1.3,0]}},"fx":[{"type":"dust","from":[1.3,0]}]}
+ ],
+ "spell":[
+  {"cam":"low","focus":"$a","sec":1,"actors":{"$a":{"do":"lift","hold":"wand"}},"sounds":[[0,"rise"]]},
+  {"cam":"wide","sec":1.65,"actors":{"$a":{"do":"cast","at":[-0.96,0]},"$b":{"do":"block","at":[0.96,0]}},"fx":[{"type":"beam","from":"$a","to":"$b","at":0.31},{"type":"sparks","from":"$b","at":0.61}]}
+ ],
+ "rescue":[
+  {"cam":"high","sec":1.3,"actors":{"$a":{"do":"run","at":[-2.4,0],"to":[-0.52,0]},"$b":{"do":"kneel","at":[0.52,0],"mood":"sad","settled":true}}},
+  {"cam":"push","sec":1.53,"actors":{"$a":{"do":"hug","yaw":56,"mood":"happy"},"$b":{"do":"hug","yaw":-56,"mood":"crying"}},"music":0.06}
+ ],
+ "celebrate":[
+  {"cam":"pull","sec":2.1,"actors":{"$a":{"do":"cheer","at":[-0.68,0],"mood":"happy"},"$b":{"do":"dance","at":[0.68,0],"mood":"happy"}},"crowd":6,"crowdAction":"wave","fx":["confetti"],"caption":"$title"}
+ ]
+}

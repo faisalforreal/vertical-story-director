@@ -1,0 +1,14 @@
+{
+ "title":"The lost key",
+ "cast":{"Moss":"ranger","Red":"pirate"},
+ "sets":{"Pier":{"world":"harbor","sky":"ed8675","floor":"8e6557","props":[{"type":"lantern","at":[1.6,1,-1],"size":1.6}],"fx":["rain"]}},
+ "world":"Pier",
+ "shots":[
+   {"use":"arrive","who":"Moss"},
+   {"use":"argument","a":"Moss","b":"Red","line":"You stole my ship!","reply":"You dropped this."},
+   {"use":"reveal","item":"key","who":"Moss","line":"My key?"},
+   {"use":"give","a":"Red","b":"Moss","item":"key","line":"Then where's my ship?"},
+   {"cam":"pull","beats":6,"actors":{"Red":{"do":"point","mood":"smug"}},"speaker":"Red","say":"Behind you."},
+   {"use":"celebrate","a":"Moss","b":"Red","title":"WORST PIRATE EVER"}
+ ]
+}

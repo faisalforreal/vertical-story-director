@@ -1,4 +1,4 @@
 interface:
   display_name: "Vertical Story Director"
-  short_description: "Render and review voiced 3D fantasy comedy reels"
-  default_prompt: "Use $vertical-story-director to create a voiced vertical fantasy short."
+  short_description: "Build 3D Reels from reusable scenes, actors and actions"
+  default_prompt: "Use $vertical-story-director to create and review an original vertical story using the reusable studio."
