@@ -6,11 +6,12 @@
     "hair": "301128",
     "coat": "d43d22",
     "accent": "ffce4c",
-    "size": 1,
-    "build": 0.92,
-    "head": 1.02,
+    "size": 1.035,
+    "build": 0.93,
+    "head": 1,
     "voice": "Kore",
-    "direction": "quick witted fearless courier, warm energetic woman"
+    "direction": "quick witted fearless courier, warm energetic woman",
+    "adult": true
   },
   "Kest": {
     "type": "fox",
@@ -19,11 +20,12 @@
     "hair": "345086",
     "coat": "205781",
     "accent": "55f4db",
-    "size": 0.84,
-    "head": 1.12,
-    "build": 0.95,
+    "size": 1,
+    "head": 1,
+    "build": 0.94,
     "voice": "Puck",
-    "direction": "young quick excitable scout with a nervous laugh"
+    "direction": "adult quick excitable scout with a nervous laugh",
+    "adult": true
   },
   "Rune": {
     "type": "scholar",
@@ -33,10 +35,12 @@
     "coat": "4f2582",
     "accent": "e4a7ff",
     "size": 1.1,
-    "build": 0.86,
+    "build": 1.02,
     "cape": true,
     "voice": "Iapetus",
-    "direction": "wry, dry and unhurried inventor with a low soft voice"
+    "direction": "wry, dry and unhurried inventor with a low soft voice",
+    "adult": true,
+    "head": 1
   },
   "Brass": {
     "type": "robot",
@@ -45,10 +49,11 @@
     "hair": "281833",
     "coat": "183848",
     "accent": "ff9741",
-    "size": 1.28,
-    "build": 1.34,
-    "head": 0.93,
+    "size": 1.21,
+    "build": 1.26,
+    "head": 1.05,
     "voice": "Algenib",
-    "direction": "protective gentle giant with a deep textured voice"
+    "direction": "protective gentle giant with a deep textured voice",
+    "adult": true
   }
 }

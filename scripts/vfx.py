@@ -6,7 +6,7 @@ from pathlib import Path
 from parts import lerp,smooth
 PRESETS=json.loads((Path(__file__).resolve().parents[1]/'assets/effect_presets.json').read_text())
 MOVES='crash_zoom whip spin rise top_drop dutch handheld chase scale_reveal rack_in'.split()
-LIMITS={'radius':(.1,6),'height':(.1,10),'speed':(0,8),'width':(.005,.3),'seed':(0,9999),'count':(1,80),'force':(.1,3)}
+LIMITS={'size':(.3,24),'radius':(.1,6),'height':(.1,10),'speed':(0,8),'width':(.005,.3),'seed':(0,9999),'count':(1,80),'force':(.1,3)}
 def configure(e):
     params=PRESETS[e['type']]
     unknown=e.keys()-params.keys()-{'type','at','sec','from','force','bone'}

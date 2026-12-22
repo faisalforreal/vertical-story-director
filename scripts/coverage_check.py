@@ -3,7 +3,7 @@ from studio import *
 from check_studio import tests
 import kinetics
 def count():
-    return dict(monsters=len(rig.beasts.BESTIARY),plans=len({v[0] for v in rig.beasts.BESTIARY.values()}),monster_actions=len(rig.beasts.MOVES),routes=len(encounters.ROUTES),named=len(rig.LEADS),looks=len(LOOKS),actions=len(ACTIONS),faces=len(MOODS),sets=len(WORLDS),props=len(PROPS),cameras=len(CAMERAS),moves=len(vfx.MOVES),effects=len(FX)+len(vfx.PRESETS),blocks=len(read(LIB/'blocks.json')),cards=len(score.CARDS),examples=len(list((LIB/'examples').glob('*.json'))),sounds=len(SOUNDS))
+    return dict(titan_cameras=len(titan.MODES),giant_effects=len(titan.HEIGHTS),monsters=len(rig.beasts.BESTIARY),plans=len({v[0] for v in rig.beasts.BESTIARY.values()}),monster_actions=len(rig.beasts.MOVES),routes=len(encounters.ROUTES),named=len(rig.LEADS),looks=len(LOOKS),actions=len(ACTIONS),faces=len(MOODS),sets=len(WORLDS),props=len(PROPS),cameras=len(CAMERAS),moves=len(vfx.MOVES),effects=len(FX)+len(vfx.PRESETS),blocks=len(read(LIB/'blocks.json')),cards=len(score.CARDS),examples=len(list((LIB/'examples').glob('*.json'))),sounds=len(SOUNDS))
 def scene(shots):
     return expand(dict(title='Contact',world='arena',cast={'a':'Zia','b':'Rune'},shots=shots),read(LIB/'blocks.json'))
 def check_all():

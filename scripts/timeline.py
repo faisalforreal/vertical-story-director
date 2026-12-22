@@ -1,7 +1,7 @@
 """Compile shot descriptions to independent, seekable frames."""
 from players import *
 from array import array
-import math,re,kinetics,vfx,score,encounters
+import math,re,titan,kinetics,vfx,score,encounters
 CAMERAS={'wide':(1.05,5.6,.13),'low':(1.08,3.98,-.19),'high':(.74,5.6,.91),
  'close':(1.56,1.64,.018),'eyes':(1.65,1.16,0),'medium':(1.28,2.87,.048),
  'push':(1.34,3.43,.04),'orbit':(1.05,4.86,.17),'track':(1.04,3.87,.12),
@@ -58,6 +58,7 @@ def substitute(value,bindings):
 
 def expand(doc,library=None):
     """Short form and full shots share one compiler."""
+    check(sum(k in doc for k in ('shots','storyBeats','battle'))==1,'Use exactly one sequence mode')
     doc=dict(score.plan(encounters.plan(doc)))
     check(bounded(doc.get('masterGain',1),0,1),'masterGain must be between 0 and 1')
     check(bounded(doc.get('bpm',168),1,600),'Invalid bpm')
@@ -105,11 +106,12 @@ def compile_story(doc):
     for j,(name,s) in enumerate(cast.items()):
         check(s['type'] in LOOKS,name+' has unknown type')
         controls(s,name+' ')
+        check(isinstance(s.get('adult',False),bool),name+' adult must be boolean')
         positions[name]=point(s.get('at',[(j-(len(cast)-1)/2)*1.32,0]))
         for key in ['skin','hair','coat','accent','rage']:
             if key in s:rgb(s[key])
         check(outfit(s)[4] in {v.split()[-1] for v in PRESETS.values()},'Unknown style')
-        for key in ['size','head','build']:check(.35<=s.get(key,1)<=(6 if key=='size' and s.get('boss') else 2.6),'Bad proportions')
+        for key in ['size','head','build']:check(.35<=s.get(key,1)<=(24 if key=='size' and s.get('boss') else 2.6),'Bad proportions')
         check(s.get('mood','calm') in MOODS,'Unknown mood')
     world=doc.get('world','forest')
     prior={}
@@ -205,6 +207,18 @@ def compile_story(doc):
             fx.append(e)
         for mark in shot.get('sounds',[]):
             check(2<=len(mark)<=4 and mark[1] in SOUNDS and 0<=mark[0]<duration/30 and (len(mark)<3 or 0<=mark[2]<=2) and (len(mark)<4 or -1<=mark[3]<=1),tag+'invalid sound')
+        if 'titan' in shot:
+            check(shot['titan'] in titan.MODES,tag+'invalid titan camera')
+            check(any(cast[n].get('boss') for n in players) or any(e['type'] in titan.HEIGHTS for e in fx),tag+'missing titan')
+        if 'hud' in shot:
+            hud=shot['hud']
+            check(isinstance(hud,dict) and set(hud)<={'name','hp','title','color'},tag+'bad hud fields')
+            for key,limit in [('name',20),('title',36)]:
+                value=hud.get(key,'')
+                check(isinstance(value,str) and int(key=='name')<=len(value)<=limit,tag+'invalid HUD '+key)
+            rgb(hud.get('color','df2646'))
+            hp=hud.get('hp',[1,1])
+            check(isinstance(hp,list) and len(hp)==2 and all(bounded(x,0,1) for x in hp),tag+'invalid hp')
         if 'aim' in shot:point(shot['aim'])
         slots.append(dict(index=i,shot=shot,start=frames,n=duration,world=world,cam=cam,focus=focus,actors=players,fx=fx))
         frames+=duration
@@ -259,12 +273,21 @@ def build(doc,slot,f,mouth):
     focus=slot['focus'];cam=slot['cam']
     x,y,z,s=positions.get(focus,(0,0,0,1))
     h,dist,pitch=CAMERAS[cam]
+    adult_focus=cast.get(focus,{}).get('adult',False)
+    if adult_focus:
+        h,dist={'close':(2.57,1.23),'eyes':(2.665,.742),'medium':(2.13,2.48),
+                'hands':(1.58,1.47),'track':(1.53,3.59),'push':(2.29,3.37),
+                'low':(1.63,3.72),'feet':(.33,1.48)}.get(cam,(1.54,dist))
+    elif not focus and any(cast[name].get('adult') for name in positions):h+=.51
     aim=point(sh.get('aim',[x,y+h*s,z+(.24*s if cam in ('close','eyes','hands') else 0)]))
+    if adult_focus and 'aim' not in sh and cam in ('close','eyes','hands'):
+        anchor=kinetics.joints(slot,cast,focus,f)['hand' if cam=='hands' else 'head']
+        aim=(anchor[0],anchor[1]-(.092*s if cam=='close' else 0),anchor[2]-.061*s)
     if cam in ('wide','high','orbit','pull') and not focus and positions:
         dist=max(dist,max(abs(q[0]-aim[0])*2.9+q[3]*2.11 for q in positions.values()))
     yaw=sh.get('angle',0)*pi/180+(.87*(smooth(u)-.5) if cam=='orbit' else 0)
     dist*=s*(1-(.47 if cam=='push' else -.95 if cam=='pull' else .055)*smooth(u))/sh.get('zoom',1)
-    if sh.get('followHeight') and focus:
+    if sh.get('followHeight') and focus and not (adult_focus and cam in ('close','eyes','hands') and 'aim' not in sh):
         aa,phase=rig.local(slot['actors'][focus][0],u)
         aim=(aim[0],aim[1]+rig.altitude(aa,phase)*.71,aim[2])
     active=[(e,(f-e['start'])/e['length']) for e in slot['fx'] if e['start']<=f<e['start']+e['length']]
@@ -273,6 +296,7 @@ def build(doc,slot,f,mouth):
     if sh.get('move'):
         vel=tuple((x-y)*30 for x,y in zip((x,y,z),kinetics.pivot(slot,focus,max(0,f-1)))) if focus else (0,0,0)
         vfx.move(camera,sh['move'],u,t,sh.get('power',1),vel)
+    if 'titan' in sh:titan.camera(camera,sh['titan'],slot,cast,positions,u)
     shadows=[(px,0,pz,.55*sc**2) for px,py,pz,sc in positions.values()]
     light=[0,1,0,0,0,1,0,0]
     for e,v in active:
@@ -280,7 +304,8 @@ def build(doc,slot,f,mouth):
             pos=e.get('from',[0,1,0]);pos=point(pos) if not isinstance(pos,str) else (positions[pos][0],1,positions[pos][2])
             off=4 if e['type']=='sparks' else 0
             light[off:off+4]=[*pos,1.6*sin(pi*v)]
-    d.ops.extend(terrain(world,sh.get('seed',7)))
+    if 'titan' in sh:titan.horizon(d,sh.get('seed',7))
+    else:d.ops.extend(terrain(world,sh.get('seed',7)))
     count=sh.get('crowd',0)
     for j in range(count):
         q=(j%10-(min(count,10)-1)*.5)*.93

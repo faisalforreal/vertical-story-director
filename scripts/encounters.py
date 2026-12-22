@@ -35,7 +35,7 @@ def plan(doc):
         if m in ('assist','rescue') and not a:raise ValueError(m+' needs battle.ally')
         fire=monster['accent'] if phase==1 else monster.get('rage','ff245f')
         def hero(act='guard',at=mark,**kw):
-            return dict(dict(do=act,at=at,yaw=33,mood='determined',hold=blade),**kw)
+            return dict(dict(do=act,at=at,yaw=136,pose=dict(nod=-16),mood='determined',hold=blade),**kw)
         def boss(act='idle',**kw):
             return dict(dict(do=act,at=home,yaw=-12,phase=phase),**kw)
         def shot(sec,H,B=None,**kw):
@@ -59,7 +59,7 @@ def plan(doc):
                    fx=[fx('danger_zone',mark),fx('weak_point',b,.2,bone='core',color=fire)])
         elif m in ('resolve','relief'):
             q=dict(sec=.91 if m=='resolve' else 1.24,cam='close',focus=h,move='rack_in',power=.32,
-                   actors={h:hero('nod',[0,0],yaw=9,mood='smug' if m=='resolve' else 'relieved',hold=None)},
+                   actors={h:hero('nod',[0,0],yaw=9,pose={},mood='smug' if m=='resolve' else 'relieved',hold=None)},
                    music=0,sounds=[[.3,'latch' if m=='resolve' else 'bell',.3]])
         elif m=='crush':
             q=shot(1.22,hero('dodge',to=safe),boss('crush',target=mark,raised=True),aim=[0,.54*S,0],
@@ -78,7 +78,7 @@ def plan(doc):
                    fx=[fx('danger_zone',[0,0],0,.75),fx('fault_line',[0,0],.76,to=[mark[0],S],color=fire,force=force),
                        *ground([0,0],.76)],sounds=[[.76,'slam',.6]])
         elif m=='breath':
-            q=shot(1.54,hero('brace',safe,hold='shield',yaw=-29),boss('breathe'),angle=21,move='handheld',
+            q=shot(1.54,hero('brace',safe,hold='shield',yaw=-135),boss('breathe'),angle=-31,move='handheld',
                    fx=[fx('dragon_fire',b,.4,1.12,'head',to=h,targetBone='hand',color=fire,force=force),
                        fx('shield_dome',h,.59,radius=1.24,color=ice),fx('shatter',h,.68,.48,'hand',color=ice)],
                    sounds=[[.28,'gust',.43],[.68,'strike',.44]])
@@ -94,11 +94,11 @@ def plan(doc):
                    actors={h:hero('kneel_reach',[-.53,0],hold=None,mood='stunned'),a:hero('brace',[1.55,.5],to=[.51,.5],yaw=-34,hold='shield')},
                    fx=[fx('shield_dome',a,.36,color=ice),fx('dragon_fire',[3,2,1],.18,.89,to=a,targetBone='hand',color=fire)],sounds=[[.41,'slam',.35]])
         elif m=='assist':
-            q=shot(1.25,hero('guard',safe,yaw=-37),boss('stagger_back'),move='dutch',power=.43,
+            q=shot(1.25,hero('guard',safe,yaw=-132),boss('stagger_back'),move='dutch',power=.43,
                    fx=[fx('lightning',a,.19,.96,'hand',to=b,targetBone='core',color=ice),spark(.41)])
-            q['actors'][a]=hero('cast',hold='staff',yaw=40)
+            q['actors'][a]=hero('cast',hold='staff',yaw=126)
         elif m=='counter':
-            q=shot(1.2,hero('parry',safe,yaw=-47),boss('staggered'),angle=14,move='crash_zoom',power=.28,
+            q=shot(1.2,hero('parry',safe,yaw=-124),boss('staggered'),angle=-30,move='crash_zoom',power=.28,
                    fx=[fx('blade_arc',h,0,.48,'hand',color=ice),fx('beam',h,.27,.83,'hand',to=b,targetBone='core',color=ice),spark(.45)])
         elif m in ('vault','riposte'):
             rising=m=='vault'
@@ -120,13 +120,25 @@ def plan(doc):
                 if m=='breaker':q['fx']+=ground([0,.3*S],.53)
             else:q['fx'].append(fx('ejecta',h,.28,bone='foot'))
         elif m=='break_core':
-            q=shot(1.36,hero('skystrike',[-.34*S,.18*S],to=[-.22*S,.19*S],height=max(.2,min(4,S*1.19-resolve(cast[h]).get('size',1)*.83)),yaw=82),
+            q=shot(1.36,hero('skystrike',[-.34*S,.18*S],to=[-.22*S,.19*S],height=max(.2,min(4,S*1.19-resolve(cast[h]).get('size',1)*(1.87 if resolve(cast[h]).get('adult') else .83))),yaw=107),
                    boss('stagger_back'),aim=[0,.91*S,.09*S],move='crash_zoom',zoom=1.22,angle=-9,
                    fx=[fx('weak_point',b,0,.6,'core'),fx('trail',h,color=ice),fx('blade_arc',h,.36,.6,'hand',color=ice),
                        hit(.62),spark(.62),fx('shockwave',h,1.18,bone='foot')],sounds=[[.62,'slam',.43],[1.18,'foot',.35]])
         elif m=='fall':
             q=shot(1.52,hero('land'),boss('crumble'),move='rise',power=.43,fx=[spark(.04),*ground(home,1.04)],sounds=[[1.04,'slam',.55]])
         else:raise ValueError('Unknown battle move '+str(m))
+        if m in ('mark','crush','sweep','slide','break_core','fall','counter','breath'):
+            q['angle']={'mark':21,'crush':26,'sweep':36,'slide':32,'break_core':16,'fall':-22,'counter':-32,'breath':-31}[m]
+        if m=='crush':
+            q.update(zoom=1.29,move='handheld',power=.68)
+            q['actors'][h].update(yaw=72)
+        if m=='mark':q.update(cam='high',zoom=1.19,aim=[0,.48*S,0])
+        if m in ('vault','break_core'):
+            q['actors'][h]['yaw']=109
+        if m=='break_core':
+            q['actors'][h]['pose']={'nod':-6}
+            q['actors'][h]['propSize']=1.11
+            q.update(zoom=1.43,aim=[0,1.08*S,.094*S])
         factor=options.pop('sec',q['sec']/tempo)/q['sec']
         q['sec']=round(q['sec']*factor,4)
         for e in q.get('fx',[]):

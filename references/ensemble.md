@@ -22,6 +22,10 @@ Use the same lead ID in every shot. Edit the story JSON, leave the rig code alon
 
 Save it as episode.json. Run `python scripts/studio.py episode.json --check`, then use `python scripts/studio.py episode.json ../proof --preview`. Inspect faces, hand placement, the first and last pose of each shot and crowded wide shots. Use `python scripts/studio.py episode.json ../final --captions` or supply authorized Gemini speech with --gemini. Do not send sample lines or keys to other providers.
 
+## Adult bodies
+
+All four named leads default to adult proportions, including the armored Brass design. Legs, neck, shoulder span, hands, clothing, gaze framing and jump clearance change together. Set {"lead":"Rune","adult":false} for compact proportions or {"type":"ranger","adult":true} for a taller base character. Size is a separate uniform scale. Automatic eyes, close and hands framing follow the adult sockets. Manual aim overrides tracking. Recheck old manual shots.
+
 ## Four leads
 
 See the [turnaround sheet](../assets/leads.jpg) and [design data](../assets/leads.json). Each signature is built in head and torso coordinates. These are original characters with stable colors, proportions, wardrobe and voice assignments.

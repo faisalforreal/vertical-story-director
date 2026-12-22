@@ -13,7 +13,8 @@
     "combo": [
       {
         "moveId": "arrival",
-        "caption": "THE LAST SHIELD"
+        "caption": "THE LAST SHIELD",
+        "titan": "reveal"
       },
       "mark",
       {
@@ -26,7 +27,7 @@
         "moveId": "assist",
         "caption": "THE CORE!"
       },
-      "vault",
+      "rush",
       "break_core",
       "fall",
       {

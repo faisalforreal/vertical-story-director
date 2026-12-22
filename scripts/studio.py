@@ -145,6 +145,7 @@ def finish(raw,slot,f):
         dist=np.abs(x/w+.14*y/h+.049*np.sin(.08*y+e['seed'])-(2.1*q-.45))
         p[dist<.36]=[(e['color']>>b)&255 for b in (16,8,0)]
         p[(dist>.33)&(dist<.345)]=[(e['color2']>>b)&255 for b in (16,8,0)]
+    if 'hud' in slot['shot']:p=kinetics.bosspack.overlay(p,slot['shot']['hud'],f/(slot['n']-1))
     film.title(slot['start']+f,p)
     return p
 

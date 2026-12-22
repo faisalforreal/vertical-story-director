@@ -1,0 +1,228 @@
+{
+  "title": "The last throne",
+  "world": "castle",
+  "cast": {
+    "Ren": "Rune"
+  },
+  "shots": [
+    {
+      "world": "castle",
+      "sky": "241b4d",
+      "zenith": "07081c",
+      "floor": "2a2547",
+      "sec": 1.8,
+      "cam": "wide",
+      "zoom": 0.65,
+      "aim": [
+        0,
+        2,
+        -1
+      ],
+      "move": "rise",
+      "fx": [
+        {
+          "type": "blood_moon",
+          "from": [
+            0,
+            -1.8
+          ]
+        },
+        {
+          "type": "throne",
+          "from": [
+            0,
+            -1.8
+          ]
+        },
+        {
+          "type": "rune_pillars",
+          "from": [
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "world": "castle",
+      "sky": "241b4d",
+      "zenith": "07081c",
+      "floor": "2a2547",
+      "sec": 2.2,
+      "cam": "wide",
+      "zoom": 0.65,
+      "aim": [
+        0,
+        2,
+        -1
+      ],
+      "fx": [
+        {
+          "type": "demon_king",
+          "from": [
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "hud": {
+        "name": "VORAX",
+        "title": "KING WITHOUT A SHADOW"
+      }
+    },
+    {
+      "world": "castle",
+      "sky": "241b4d",
+      "zenith": "07081c",
+      "floor": "2a2547",
+      "sec": 1.0,
+      "cam": "eyes",
+      "focus": "Ren",
+      "move": "crash_zoom",
+      "actors": {
+        "Ren": {
+          "do": "idle",
+          "at": [
+            0,
+            0.8
+          ],
+          "mood": "focused"
+        }
+      }
+    },
+    {
+      "world": "castle",
+      "sky": "241b4d",
+      "zenith": "07081c",
+      "floor": "2a2547",
+      "sec": 1.8,
+      "cam": "wide",
+      "zoom": 0.7,
+      "aim": [
+        0,
+        1.8,
+        -0.5
+      ],
+      "move": "dutch",
+      "actors": {
+        "Ren": {
+          "do": "recoil",
+          "at": [
+            0,
+            0.8
+          ],
+          "mood": "scared"
+        }
+      },
+      "fx": [
+        {
+          "type": "demon_king",
+          "from": [
+            0,
+            -1.8
+          ]
+        },
+        {
+          "type": "binding_chains",
+          "from": "Ren"
+        }
+      ],
+      "hud": {
+        "name": "VORAX",
+        "hp": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "world": "castle",
+      "sky": "241b4d",
+      "zenith": "07081c",
+      "floor": "2a2547",
+      "sec": 2.0,
+      "cam": "wide",
+      "zoom": 0.75,
+      "aim": [
+        0,
+        1.6,
+        0
+      ],
+      "move": "spin",
+      "actors": {
+        "Ren": {
+          "do": "lift",
+          "at": [
+            0,
+            0.8
+          ],
+          "mood": "angry"
+        }
+      },
+      "fx": [
+        {
+          "type": "phoenix_wings",
+          "from": "Ren"
+        }
+      ]
+    },
+    {
+      "world": "castle",
+      "sky": "241b4d",
+      "zenith": "07081c",
+      "floor": "2a2547",
+      "sec": 2.0,
+      "cam": "wide",
+      "zoom": 0.65,
+      "aim": [
+        0,
+        2,
+        -1
+      ],
+      "actors": {
+        "Ren": {
+          "do": "cast",
+          "at": [
+            0,
+            0.8
+          ]
+        }
+      },
+      "fx": [
+        {
+          "type": "demon_king",
+          "from": [
+            0,
+            -1.8
+          ]
+        },
+        {
+          "type": "phoenix_wings",
+          "from": "Ren"
+        },
+        {
+          "type": "beam",
+          "from": "Ren",
+          "to": [
+            0,
+            2.4,
+            -1.8
+          ],
+          "color": "ffb000",
+          "at": 0.6
+        },
+        {
+          "type": "impact",
+          "at": 1.1
+        }
+      ],
+      "hud": {
+        "name": "VORAX",
+        "hp": [
+          1,
+          0.3
+        ]
+      }
+    }
+  ]
+}

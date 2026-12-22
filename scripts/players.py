@@ -2,7 +2,7 @@
 import math
 from parts import *
 import ensemble as rig
-import anime
+import anime,adult
 MOODS='calm happy sad angry scared shocked sleepy smug crying focused'.split()+rig.FACES
 ACTIONS='idle walk run sneak jump dash wave cheer cry point talk bow sit kneel sleep fall recoil punch kick cast throw catch offer hug dance spin nod shake stomp block lift reach'.split()+rig.EXTRA
 LOOKS='pilot witch ranger prince robot cat knight baker scholar pirate farmer medic alien explorer fox'.split()
@@ -122,6 +122,7 @@ def person(d,spec,a,pos,t,u,mouth,idx):
     act=a.get('do','idle');mood=a.get('mood',spec.get('mood','calm'))
     if act=='cry':mood='crying'
     if act=='sleep':mood='sleepy'
+    tall=spec.get('adult',False)
     s=spec.get('size',1);w=spec.get('build',1)
     yaw=a.get('yaw',spec.get('yaw',0))*pi/180
     p=sin(pi*u);snap=smooth((u-.18)/.21)*(1-smooth((u-.53)/.39))
@@ -158,10 +159,10 @@ def person(d,spec,a,pos,t,u,mouth,idx):
         crouch+=pose.get('sink',0)
         lean+=math.radians(pose.get('lean',0));sway+=math.radians(pose.get('roll',0))
     with d.at((pos[0],lift+pos[1],pos[2]),yaw=yaw+(2*pi*smooth(u) if act=='spin' else 0),size=s):
-        hip=.617+bob-crouch
+        hip=(1.46 if tall else .617)+bob-crouch*(1.46 if tall else 1)
         for i in [-1,1]:
             swing=move*i
-            x=i*.175*w;z=.067*i+.35*down;y=.124
+            x=i*(.218 if tall else .175)*w;z=.067*i+.35*down;y=.124
             if stride:
                 target,raiseFoot=step_target(u,a.get('steps',2),i)
                 dx,dz=a.get('_delta',(0,0))
@@ -176,26 +177,31 @@ def person(d,spec,a,pos,t,u,mouth,idx):
             knee=((x+i*.165*w)/2,(hip+y)*.5,.11+z*.49+down*.239)
             ankle=(x,y,z)
             d.joints['foot' if i==1 else 'backfoot']=rig.transformed(d.stack,(ankle[0],y-.1235,z+.044))
+            if tall:
+                adult.legs(d,i,hip,ankle,w,coat,c,spec.get('signature'))
+                continue
             d.link((i*.16*w,hip,0),knee,.235,ink)
             d.link(knee,ankle,.214,ink)
             d.box((ankle[0],y,z+.044),(.291,.221,.388),hair,.43)
             d.box((ankle[0],y-.088,z+.044),(.301,.071,.401),ink)
             d.box((ankle[0],y+.081,z+.044),(.299,.064,.379),c)
         with d.at((0,hip,0),yaw=-.15*move-.19*hit,pitch=lean,roll=sway):
-            d.box((0,.315,0),(.68*w,.704,.478),coat,.34)
-            d.box((0,.084,0),(.693*w,.104,.491),ink)
-            d.box((0,.096,.25),(.154,.095,.04),gold,.18,.48)
-            for j in range(3):d.ball((0,.231+j*.109,.243),(.052,)*3,c,.44)
-            d.box((0,.63,0),(.77*w,.154,.594),c,.55)
-            if spec.get('cape',style in ('hood','crown','hat','helm')):
-                for j in range(1,8):
-                    v=j/7;now=(.083*sin(t*5-v*3)*v,.62-v*(.79-.38*abs(move)), -.26-v*(.19+.094*sin(t*6-j*.5)+.39*abs(move)))
-                    d.box(now,(.735*w+.15*v,.185,.084),c if j==7 else coat)
-            rig.uniform(d,spec.get('signature'),c,t,w)
+            if tall:adult.tunic(d,spec,w,coat,c,skin,t,move)
+            else:
+                d.box((0,.315,0),(.68*w,.704,.478),coat,.34)
+                d.box((0,.084,0),(.693*w,.104,.491),ink)
+                d.box((0,.096,.25),(.154,.095,.04),gold,.18,.48)
+                for j in range(3):d.ball((0,.231+j*.109,.243),(.052,)*3,c,.44)
+                d.box((0,.63,0),(.77*w,.154,.594),c,.55)
+                if spec.get('cape',style in ('hood','crown','hat','helm')):
+                    for j in range(1,8):
+                        v=j/7;now=(.083*sin(t*5-v*3)*v,.62-v*(.79-.38*abs(move)), -.26-v*(.19+.094*sin(t*6-j*.5)+.39*abs(move)))
+                        d.box(now,(.735*w+.15*v,.185,.084),c if j==7 else coat)
+                rig.uniform(d,spec.get('signature'),c,t,w)
             nod=.229*sin(2*pi*u) if act=='nod' else -.139*hit
             turn=.386*sin(4*pi*u) if act=='shake' else -.27*yaw
             if pose:nod+=math.radians(pose.get('nod',0));turn+=math.radians(pose.get('turn',0))
-            with d.at((0,1.047,.02),yaw=turn,pitch=nod-.56*lean+.034*sin(t*5)+.041*mouth,roll=-sway*.7+.102*(mood=='sad'),size=spec.get('head',1)):
+            with d.at((0,1.205 if tall else 1.047,.02),yaw=turn,pitch=nod-.56*lean+.034*sin(t*5)+.041*mouth,roll=-sway*.7+.102*(mood=='sad'),size=spec.get('head',1)*(.568 if tall else 1)):
                 d.joints['head']=rig.transformed(d.stack,(0,0,.36))
                 rig.crown(d,spec.get('signature'),hair,c,t)
                 blink=pose.get('blink',((t+idx*.62)%3.37<.106))
@@ -222,13 +228,23 @@ def person(d,spec,a,pos,t,u,mouth,idx):
                 if raw=='haul':hand=(i*.335,.09+.69*smooth(u),.54)
                 if raw=='vault':hand=(i*.361,.046-.16*p,.511)
                 if melee:hand=right if i==1 else left
+                if tall:
+                    shoulder=(i*.372*w,.719,0)
+                    hx,hy,hz=hand
+                    hand=(hx*1.115,hy*1.14-.103+min(.186,abs(hz)*.24),hz*1.13)
+                    if stride:hand=(i*.465*w,.108+.19*abs(move),.1-.574*move*i)
+                    if raw=='salute' and i==1:hand=(.259,1.239,.222)
+                    if raw=='guard':hand=(i*.325,.476+.158*i,.469)
+                    if raw=='brace':hand=(i*.268,.62,.57)
                 hand=pose.get('right' if i==1 else 'left',hand)
                 d.joints['hand' if i==1 else 'left']=rig.transformed(d.stack,hand)
-                elbow=lerp(shoulder,hand,.51)
-                elbow=(elbow[0]+i*.104,elbow[1]-.076,elbow[2]-.115)
-                d.link(shoulder,elbow,.212,coat)
-                d.link(elbow,hand,.175,coat)
-                d.link(lerp(elbow,hand,.6),lerp(elbow,hand,.83),.191,c)
-                d.hand(hand,skin)
+                if tall:adult.arm(d,i,shoulder,hand,skin,coat,c,w,spec.get('signature'))
+                else:
+                    elbow=lerp(shoulder,hand,.51)
+                    elbow=(elbow[0]+i*.104,elbow[1]-.076,elbow[2]-.115)
+                    d.link(shoulder,elbow,.212,coat)
+                    d.link(elbow,hand,.175,coat)
+                    d.link(lerp(elbow,hand,.6),lerp(elbow,hand,.83),.191,c)
+                    d.hand(hand,skin)
                 if i==1 and a.get('hold') and (act!='throw' or u<.38):
                     with d.at((hand[0],hand[1]+.143,hand[2]+.06),roll=weaponRoll,size=a.get('propSize',.84)):prop(d,a['hold'],a.get('tint',c),t)

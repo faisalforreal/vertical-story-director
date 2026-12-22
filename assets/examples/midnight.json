@@ -1,0 +1,1303 @@
+{
+  "title": "No Running After Midnight",
+  "world": "temple",
+  "cast": {
+    "hero": {
+      "type": "scholar",
+      "signature": "moon",
+      "skin": "f5ad79",
+      "hair": "271944",
+      "coat": "4f2582",
+      "accent": "e4a7ff",
+      "size": 1.1,
+      "build": 1.02,
+      "cape": true,
+      "voice": "Iapetus",
+      "direction": "General American English. wry, dry and unhurried inventor with a low soft voice",
+      "adult": true,
+      "head": 1
+    },
+    "partner": {
+      "type": "fox",
+      "signature": "frost",
+      "skin": "ffdeb4",
+      "hair": "345086",
+      "coat": "205781",
+      "accent": "55f4db",
+      "size": 1,
+      "head": 1,
+      "build": 0.94,
+      "voice": "Puck",
+      "direction": "General American English. adult quick excitable scout with a nervous laugh",
+      "adult": true
+    },
+    "boss": {
+      "type": "robot",
+      "skin": "3d162f",
+      "coat": "a72e38",
+      "accent": "ff7a24",
+      "size": 3.2,
+      "boss": "Cinderwing",
+      "bodyPlan": "wyvern",
+      "voice": "Kore",
+      "direction": "General American English. commanding guardian"
+    },
+    "giant": {
+      "type": "robot",
+      "skin": "3d162f",
+      "coat": "a72e38",
+      "accent": "ff7a24",
+      "size": 14,
+      "boss": "Cinderwing",
+      "bodyPlan": "wyvern"
+    }
+  },
+  "narrator": {
+    "voice": "Algenib",
+    "direction": "General American English. dry storyteller"
+  },
+  "masterGain": 0.74,
+  "syncCaptions": true,
+  "fitVoice": true,
+  "shots": [
+    {
+      "cam": "low",
+      "focus": "partner",
+      "move": "chase",
+      "power": 0.42,
+      "crowd": 8,
+      "react": true,
+      "actors": {
+        "partner": {
+          "do": "sprint",
+          "at": [
+            -2,
+            0
+          ],
+          "to": [
+            1.9,
+            0
+          ],
+          "yaw": 59
+        }
+      },
+      "speaker": "narrator",
+      "say": "In this town, running after midnight wakes giants.",
+      "sec": 2.933333333333333,
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "cam": "feet",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "skid",
+          "mood": "focused",
+          "yaw": -12
+        }
+      },
+      "sounds": [
+        [
+          0.11599999999999999,
+          "foot"
+        ]
+      ],
+      "sec": 0.9666666666666667,
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "talk",
+          "mood": "terrified",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "I'm late.",
+      "sec": 1.6666666666666667,
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "cam": "medium",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "nod",
+          "mood": "calm",
+          "yaw": 11
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "hero",
+      "say": "Walk faster.",
+      "sec": 1.5666666666666667,
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "shake",
+          "mood": "skeptical",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "That makes no sense.",
+      "sec": 1.7666666666666666,
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "cam": "eyes",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "idle",
+          "mood": "skeptical",
+          "yaw": 11
+        }
+      },
+      "sec": 1.0666666666666667,
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "sec": 1.9666666666666666,
+      "actors": {
+        "hero": {
+          "do": "brace",
+          "at": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "yaw": 136,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "sword"
+        },
+        "boss": {
+          "do": "bellow",
+          "at": [
+            0.6080000000000001,
+            -1.568
+          ],
+          "yaw": -12,
+          "phase": 1
+        }
+      },
+      "cam": "wide",
+      "angle": -9,
+      "aim": [
+        0,
+        2.9120000000000004,
+        0
+      ],
+      "zoom": 1.19,
+      "react": false,
+      "move": "scale_reveal",
+      "power": 0.39,
+      "fx": [
+        {
+          "type": "shockwave",
+          "from": "boss",
+          "at": 0.7324137931034482,
+          "force": 1.45
+        }
+      ],
+      "sounds": [
+        [
+          0.6645977011494252,
+          "gust",
+          0.55
+        ],
+        [
+          0.8680459770114942,
+          "slam",
+          0.36
+        ]
+      ],
+      "act": 1,
+      "world": "temple"
+    },
+    {
+      "cam": "low",
+      "focus": "boss",
+      "actors": {
+        "boss": {
+          "do": "bellow",
+          "at": [
+            0,
+            0
+          ]
+        }
+      },
+      "speaker": "boss",
+      "say": "No running!",
+      "move": "rise",
+      "power": 0.33,
+      "sec": 1.9333333333333333,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "sec": 1.5666666666666667,
+      "actors": {
+        "hero": {
+          "do": "guard",
+          "at": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "yaw": 136,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "sword"
+        },
+        "boss": {
+          "do": "windup",
+          "at": [
+            0.6080000000000001,
+            -1.568
+          ],
+          "yaw": -12,
+          "phase": 1
+        }
+      },
+      "cam": "high",
+      "angle": 21,
+      "aim": [
+        0,
+        1.536,
+        0
+      ],
+      "zoom": 1.19,
+      "react": false,
+      "move": "rack_in",
+      "power": 0.51,
+      "fx": [
+        {
+          "type": "danger_zone",
+          "from": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "at": 0.0
+        },
+        {
+          "type": "weak_point",
+          "from": "boss",
+          "at": 0.3230240549828179,
+          "color": "ff7a24",
+          "bone": "core"
+        }
+      ],
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "sec": 1.6666666666666667,
+      "actors": {
+        "hero": {
+          "do": "dodge",
+          "at": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "yaw": 72,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "sword",
+          "to": [
+            1.4080000000000001,
+            1.504
+          ]
+        },
+        "boss": {
+          "do": "crush",
+          "at": [
+            0.6080000000000001,
+            -1.568
+          ],
+          "yaw": -12,
+          "phase": 1,
+          "target": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "raised": true
+        }
+      },
+      "cam": "wide",
+      "angle": 26,
+      "aim": [
+        0,
+        1.7280000000000002,
+        0
+      ],
+      "zoom": 1.29,
+      "react": false,
+      "move": "handheld",
+      "fx": [
+        {
+          "type": "danger_zone",
+          "from": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "at": 0.0,
+          "sec": 0.8469945355191258
+        },
+        {
+          "type": "trail",
+          "from": "boss",
+          "at": 0.1366120218579235,
+          "color": "ff7a24",
+          "sec": 0.8333333333333335,
+          "bone": "left"
+        },
+        {
+          "type": "impact",
+          "at": 0.8469945355191258,
+          "sec": 0.1366120218579235
+        },
+        {
+          "type": "ground_cracks",
+          "from": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "at": 0.8469945355191258,
+          "force": 1.45
+        },
+        {
+          "type": "shockwave",
+          "from": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "at": 0.8469945355191258,
+          "force": 1.45
+        },
+        {
+          "type": "ejecta",
+          "from": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "at": 0.8469945355191258,
+          "force": 1.45
+        }
+      ],
+      "sounds": [
+        [
+          0.20491803278688528,
+          "swish",
+          0.37
+        ],
+        [
+          0.8469945355191258,
+          "slam",
+          0.69,
+          -0.35
+        ]
+      ],
+      "power": 0.68,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "wide",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "recoil",
+          "mood": "terrified",
+          "yaw": -12
+        }
+      },
+      "fx": [
+        {
+          "type": "binding_chains",
+          "from": "partner",
+          "at": 0.0
+        }
+      ],
+      "sec": 1.9666666666666666,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "talk",
+          "mood": "scared",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "My legs won't move!",
+      "sec": 1.7333333333333334,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "hands",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "offer",
+          "mood": "focused",
+          "yaw": 11,
+          "hold": "compass"
+        }
+      },
+      "sounds": [
+        [
+          0.14,
+          "latch"
+        ]
+      ],
+      "sec": 1.3,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "medium",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "talk",
+          "mood": "skeptical",
+          "yaw": 11
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "hero",
+      "say": "Who's watching the clock?",
+      "sec": 1.9333333333333333,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "point",
+          "mood": "scared",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "He is.",
+      "sec": 1.5666666666666667,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "nod",
+          "mood": "smug",
+          "yaw": 11
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "hero",
+      "say": "Then stop the clock.",
+      "music": 0,
+      "sec": 1.9666666666666666,
+      "act": 2,
+      "world": "temple"
+    },
+    {
+      "cam": "hands",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "lift",
+          "mood": "focused",
+          "yaw": 11,
+          "hold": "compass"
+        }
+      },
+      "sounds": [
+        [
+          0.23466666666666666,
+          "ping"
+        ]
+      ],
+      "sec": 1.4666666666666666,
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "cam": "low",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "cast",
+          "mood": "focused",
+          "yaw": 11
+        }
+      },
+      "fx": [
+        {
+          "type": "time_stop",
+          "from": "hero",
+          "at": 0.0
+        }
+      ],
+      "sec": 2.1333333333333333,
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "sec": 2.066666666666667,
+      "actors": {
+        "hero": {
+          "do": "guard",
+          "at": [
+            1.4080000000000001,
+            1.504
+          ],
+          "yaw": -132,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "sword"
+        },
+        "boss": {
+          "do": "stagger_back",
+          "at": [
+            0.6080000000000001,
+            -1.568
+          ],
+          "yaw": -12,
+          "phase": 1
+        },
+        "partner": {
+          "do": "cast",
+          "at": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "yaw": 126,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "staff"
+        }
+      },
+      "cam": "wide",
+      "angle": -9,
+      "aim": [
+        0,
+        2.9120000000000004,
+        0
+      ],
+      "zoom": 0.94,
+      "react": false,
+      "move": "dutch",
+      "power": 0.43,
+      "fx": [
+        {
+          "type": "lightning",
+          "from": "partner",
+          "at": 0.3141333333333334,
+          "to": "boss",
+          "targetBone": "core",
+          "color": "61fcff",
+          "sec": 1.5872000000000002,
+          "bone": "hand"
+        },
+        {
+          "type": "shatter",
+          "from": "boss",
+          "at": 0.6778666666666667,
+          "force": 1.45,
+          "color": "ff7a24",
+          "bone": "core"
+        }
+      ],
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "cam": "orbit",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "stomp",
+          "mood": "focused",
+          "yaw": 11
+        }
+      },
+      "react": true,
+      "peak": 1,
+      "fx": [
+        {
+          "type": "ground_cracks",
+          "from": "hero",
+          "at": 0.4272463768115942
+        },
+        {
+          "type": "impact",
+          "from": "hero",
+          "at": 0.43695652173913047,
+          "sec": 0.09710144927536234
+        },
+        {
+          "type": "aura_spiral",
+          "from": "hero",
+          "at": 0.4272463768115942
+        }
+      ],
+      "sec": 2.2333333333333334,
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "sec": 2.2666666666666666,
+      "actors": {
+        "hero": {
+          "do": "parry",
+          "at": [
+            1.4080000000000001,
+            1.504
+          ],
+          "yaw": -124,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "sword"
+        },
+        "boss": {
+          "do": "staggered",
+          "at": [
+            0.6080000000000001,
+            -1.568
+          ],
+          "yaw": -12,
+          "phase": 1
+        }
+      },
+      "cam": "wide",
+      "angle": -32,
+      "aim": [
+        0,
+        2.9120000000000004,
+        0
+      ],
+      "zoom": 0.94,
+      "react": false,
+      "move": "crash_zoom",
+      "power": 0.28,
+      "fx": [
+        {
+          "type": "blade_arc",
+          "from": "hero",
+          "at": 0.0,
+          "color": "61fcff",
+          "sec": 0.9066666666666666,
+          "bone": "hand"
+        },
+        {
+          "type": "beam",
+          "from": "hero",
+          "at": 0.51,
+          "to": "boss",
+          "targetBone": "core",
+          "color": "61fcff",
+          "sec": 1.5677777777777777,
+          "bone": "hand"
+        },
+        {
+          "type": "shatter",
+          "from": "boss",
+          "at": 0.85,
+          "force": 1.45,
+          "color": "ff7a24",
+          "bone": "core"
+        }
+      ],
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "cam": "feet",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "jump",
+          "mood": "focused",
+          "yaw": -12
+        }
+      },
+      "react": true,
+      "sec": 1.9333333333333333,
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "cam": "medium",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "cheer",
+          "mood": "relieved",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "sec": 1.9666666666666666,
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "cam": "eyes",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "idle",
+          "mood": "smug",
+          "yaw": 11
+        }
+      },
+      "sec": 1.7666666666666666,
+      "act": 3,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "talk",
+          "mood": "stunned",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "You stopped time?",
+      "breather": true,
+      "sec": 2.6333333333333333,
+      "act": 4,
+      "world": "temple"
+    },
+    {
+      "cam": "medium",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "shake",
+          "mood": "smug",
+          "yaw": 11
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "hero",
+      "say": "Just his watch.",
+      "breather": true,
+      "sec": 2.6666666666666665,
+      "act": 4,
+      "world": "temple"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "idle",
+          "mood": "skeptical",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "breather": true,
+      "sec": 1.3,
+      "act": 4,
+      "world": "temple"
+    },
+    {
+      "sec": 1.9333333333333333,
+      "actors": {
+        "hero": {
+          "do": "recoil",
+          "at": [
+            -0.8960000000000001,
+            1.184
+          ],
+          "yaw": 136,
+          "pose": {
+            "nod": -16
+          },
+          "mood": "determined",
+          "hold": "sword"
+        },
+        "boss": {
+          "do": "enrage",
+          "at": [
+            0.6080000000000001,
+            -1.568
+          ],
+          "yaw": -12,
+          "phase": 2
+        }
+      },
+      "cam": "wide",
+      "angle": -9,
+      "aim": [
+        0,
+        2.9120000000000004,
+        0
+      ],
+      "zoom": 0.94,
+      "react": false,
+      "move": "crash_zoom",
+      "power": 0.49,
+      "fx": [
+        {
+          "type": "lightning_dome",
+          "from": "boss",
+          "at": 0.23434343434343433,
+          "radius": 3.808,
+          "color": "ff245f"
+        },
+        {
+          "type": "weak_point",
+          "from": "boss",
+          "at": 0.5419191919191919,
+          "bone": "core"
+        }
+      ],
+      "sounds": [
+        [
+          0.6444444444444444,
+          "burst",
+          0.5
+        ]
+      ],
+      "speaker": "boss",
+      "say": "The whole city pays!",
+      "act": 4,
+      "world": "rift"
+    },
+    {
+      "titan": "reveal",
+      "cam": "wide",
+      "actors": {
+        "hero": {
+          "do": "guard",
+          "yaw": 151,
+          "at": [
+            -0.83,
+            2
+          ]
+        },
+        "giant": {
+          "do": "enrage",
+          "phase": 2,
+          "yaw": 0,
+          "at": [
+            0,
+            -20
+          ]
+        }
+      },
+      "sec": 2.566666666666667,
+      "act": 4,
+      "world": "rift"
+    },
+    {
+      "titan": "look_up",
+      "cam": "wide",
+      "actors": {
+        "hero": {
+          "do": "guard",
+          "yaw": 151,
+          "at": [
+            -0.83,
+            2
+          ]
+        },
+        "giant": {
+          "do": "pounce",
+          "phase": 2,
+          "yaw": 0,
+          "at": [
+            0,
+            -20
+          ]
+        }
+      },
+      "sounds": [
+        [
+          0.18366666666666667,
+          "gust"
+        ]
+      ],
+      "sec": 1.9333333333333333,
+      "act": 4,
+      "world": "rift"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "recoil",
+          "mood": "terrified",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "He's coming straight for us!",
+      "sec": 2.1666666666666665,
+      "act": 4,
+      "world": "rift"
+    },
+    {
+      "cam": "eyes",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "idle",
+          "mood": "focused",
+          "yaw": 11
+        }
+      },
+      "speaker": "hero",
+      "say": "Look at his feet.",
+      "music": 0,
+      "sec": 1.7333333333333334,
+      "act": 4,
+      "world": "rift"
+    },
+    {
+      "cam": "hands",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "offer",
+          "mood": "focused",
+          "yaw": 11,
+          "hold": "compass"
+        }
+      },
+      "music": 0,
+      "sec": 1.0,
+      "act": 4,
+      "world": "rift"
+    },
+    {
+      "cam": "feet",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "stomp",
+          "mood": "focused",
+          "yaw": 11
+        }
+      },
+      "react": true,
+      "sec": 1.4666666666666666,
+      "act": 5,
+      "world": "rift"
+    },
+    {
+      "titan": "circle",
+      "cam": "wide",
+      "actors": {
+        "hero": {
+          "do": "guard",
+          "yaw": 151,
+          "at": [
+            -0.83,
+            2
+          ]
+        },
+        "giant": {
+          "do": "stagger_back",
+          "phase": 2,
+          "yaw": 0,
+          "at": [
+            0,
+            -20
+          ]
+        }
+      },
+      "fx": [
+        {
+          "type": "lightning",
+          "from": "hero",
+          "at": 0.11636363636363635,
+          "bone": "hand",
+          "to": "giant",
+          "targetBone": "core"
+        }
+      ],
+      "sec": 2.1333333333333333,
+      "act": 5,
+      "world": "rift"
+    },
+    {
+      "cam": "high",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "cast",
+          "mood": "focused",
+          "yaw": 11
+        }
+      },
+      "move": "top_drop",
+      "power": 0.32,
+      "react": true,
+      "peak": 2,
+      "fx": [
+        {
+          "type": "sky_pillar",
+          "from": "hero",
+          "at": 0.3247619047619048,
+          "force": 2.6
+        },
+        {
+          "type": "impact",
+          "from": "hero",
+          "at": 0.4822222222222222,
+          "sec": 0.12793650793650796
+        },
+        {
+          "type": "lightning_dome",
+          "from": "hero",
+          "at": 0.4822222222222222,
+          "force": 2.4
+        }
+      ],
+      "sec": 2.066666666666667,
+      "act": 5,
+      "world": "rift"
+    },
+    {
+      "titan": "standoff",
+      "cam": "wide",
+      "actors": {
+        "hero": {
+          "do": "guard",
+          "yaw": 151,
+          "at": [
+            -0.83,
+            2
+          ]
+        },
+        "giant": {
+          "do": "crumble",
+          "phase": 2,
+          "yaw": 0,
+          "at": [
+            0,
+            -20
+          ]
+        }
+      },
+      "sounds": [
+        [
+          0.651388888888889,
+          "slam",
+          0.5
+        ]
+      ],
+      "sec": 2.3333333333333335,
+      "act": 5,
+      "world": "rift"
+    },
+    {
+      "cam": "medium",
+      "focus": "hero",
+      "actors": {
+        "hero": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "offer",
+          "mood": "smug",
+          "yaw": 11,
+          "hold": "scroll"
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "hero",
+      "say": "You broke your own rule.",
+      "sec": 1.7666666666666666,
+      "act": 5,
+      "world": "rift"
+    },
+    {
+      "cam": "close",
+      "focus": "partner",
+      "actors": {
+        "partner": {
+          "at": [
+            0,
+            0
+          ],
+          "do": "nod",
+          "mood": "smug",
+          "yaw": -12
+        }
+      },
+      "move": "rack_in",
+      "power": 0.23,
+      "speaker": "partner",
+      "say": "No running after midnight.",
+      "music": 0,
+      "button": true,
+      "sec": 3.9,
+      "act": 5,
+      "world": "rift"
+    }
+  ]
+}

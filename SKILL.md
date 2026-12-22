@@ -7,6 +7,12 @@ description: Write, animate, voice, render and review original vertical 3D short
 
 Turn the brief into a finished MP4. For a new story use **studio.py**. Resolve its absolute path beside this file under scripts. Keep the story and output in the user's workspace outside this skill. Use the old [replay workflow](references/replay.md) only for Staring Contest.
 
+## Write and stage a new story
+
+Read the [episode builder](references/architect.md) and run `python scripts/architect.py --stock` for the live library. For a voiced action comedy, default to 60–90 seconds with two escalating reversals unless the brief specifies another length. Adapt [the brief](assets/midnight.json) and run `python scripts/architect.py ../plan --brief ../my-brief.json --seconds 75`. Check the generated episode, beat sheet and timing before rendering. For an immediate example use `python scripts/studio.py midnight --check`. The script does not generate speech or require API access.
+
+Rune, Kest, Zia and Brass now use [adult proportions](assets/leads.jpg). For monumental scale, use [titan cameras and kings](references/titans.md), [boss effects and health bars](references/bosspack.md) or [the titan example](assets/examples/titans.json).
+
 ## Monster battles
 
 Start with [the roster](assets/monsters.jpg), [the fight guide](references/bosses.md) and [example frames](assets/battle.jpg). Run `python scripts/studio.py breach ../fight01 --captions` from the checkout for a complete offline fight. For a new episode copy [breach](assets/examples/breach.json), change the cast and world, then pick a combo or put dialogue shots between attacks. Use [colossus](assets/examples/colossus.json) for a duel or [ambush](assets/examples/ambush.json) for a rescue. Inspect contact and scale before delivery.

@@ -2,7 +2,8 @@
 import math
 from players import person,rig
 from parts import *
-import vfx,combat_fx
+import vfx,combat_fx,bosspack
+vfx.PRESETS.update(bosspack.PRESETS)
 vfx.PRESETS.update(combat_fx.PRESETS)
 from functools import lru_cache
 vfx.PRESETS.update({
@@ -45,6 +46,9 @@ def emit(d,slot,cast,positions,f,active,light,t,legacy):
         else:
             a=tuple(actor) if len(actor)==3 else (actor[0],0,actor[1]);velocity=(0,0,0)
         if fixed:a=(a[0],0,a[2])
+        if kind in bosspack.PRESETS:
+            bosspack.draw(d,e,a,v,t)
+            continue
         if kind in combat_fx.PRESETS:
             b=e.get('to',[a[0],0,a[2]+3])
             if isinstance(b,str):b=socket(b,f,e.get('targetBone','root'))

@@ -4,7 +4,7 @@ def main():
     cells=[];names=list(rig.LEADS)
     for name in names:
         for j,(view,act,mood) in enumerate([(0,'idle','calm'),(-41,'salute','wink'),(61,'sprint','determined'),(144,'guard','angry'),(-18,'uppercut','furious')]):
-            cells.append(dict(world='station',focus=name,actors={name:dict(at=[0,0],do=act,mood=mood)},cam='medium',zoom=.88,angle=view,sec=.7,caption=name.upper()))
+            cells.append(dict(world='station',focus=name,actors={name:dict(at=[0,0],do=act,mood=mood)},cam='track',zoom=1.19,angle=view,sec=.7,caption=name.upper()))
     doc=expand(dict(cast={n:n for n in names},shots=cells))
     slots,_,n=compile_story(doc)
     film.cues=[(s['start'],s['start']+s['n'],s['focus'].upper()) for s in slots]

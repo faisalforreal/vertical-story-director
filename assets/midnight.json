@@ -1,0 +1,38 @@
+{
+  "title": "No Running After Midnight",
+  "logline": "A courier and an inventor exploit a giant's own speed limit.",
+  "world": "temple",
+  "finalWorld": "rift",
+  "hero": "Rune",
+  "partner": "Kest",
+  "boss": "Cinderwing",
+  "prop": "compass",
+  "weapon": "sword",
+  "seconds": 75,
+  "acts": [
+    "A courier breaks the midnight speed limit.",
+    "The warden traps the courier. Rune notices the fine print.",
+    "The clock stops, freeing the courier.",
+    "The warden grows and charges the whole city.",
+    "Rune tickets the warden for running."
+  ],
+  "lines": {
+    "rule": "In this town, running after midnight wakes giants.",
+    "excuse": "I'm late.",
+    "warning": "Walk faster.",
+    "dare": "That makes no sense.",
+    "law": "No running!",
+    "trap": "My legs won't move!",
+    "question": "Who's watching the clock?",
+    "reply": "He is.",
+    "turn": "Then stop the clock.",
+    "realize": "You stopped time?",
+    "joke": "Just his watch.",
+    "escalate": "The whole city pays!",
+    "panic": "He's coming straight for us!",
+    "counter": "Look at his feet.",
+    "verdict": "You broke your own rule.",
+    "callback": "No running after midnight."
+  },
+  "payoffProp": "scroll"
+}

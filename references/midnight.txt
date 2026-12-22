@@ -1,0 +1,53 @@
+No Running After Midnight
+A courier and an inventor exploit a giant's own speed limit.
+75 seconds before voice fitting, 39 shots
+Cast and voices
+narrator (narrator) Algenib / partner (Kest) Puck / hero (Rune) Iapetus / boss (Cinderwing) Kore
+Locations and props
+temple, rift, compass, sword, scroll
+Selected effects
+aura_spiral, beam, binding_chains, blade_arc, danger_zone, ejecta, ground_cracks, impact, lightning, lightning_dome, shatter, shockwave, sky_pillar, time_stop, trail, weak_point
+Act 1 at 0.00s — A courier breaks the midnight speed limit.
+  0.00  low  In this town, running after midnight wakes giants.
+  2.93  feet
+  3.90  close  I'm late.
+  5.57  medium  Walk faster.
+  7.13  close  That makes no sense.
+  8.90  eyes
+  9.97  wide
+Act 2 at 11.93s — The warden traps the courier. Rune notices the fine print.
+ 11.93  low  No running!
+ 13.87  high
+ 15.43  wide
+ 17.10  wide
+ 19.07  close  My legs won't move!
+ 20.80  hands
+ 22.10  medium  Who's watching the clock?
+ 24.03  close  He is.
+ 25.60  close  Then stop the clock.
+Act 3 at 27.57s — The clock stops, freeing the courier.
+ 27.57  hands
+ 29.03  low
+ 31.17  wide
+ 33.23  orbit    PEAK
+ 35.47  wide
+ 37.73  feet
+ 39.67  medium
+ 41.63  eyes
+Act 4 at 43.40s — The warden grows and charges the whole city.
+ 43.40  close  You stopped time?
+ 46.03  medium  Just his watch.
+ 48.70  close
+ 50.00  wide  The whole city pays!
+ 51.93  reveal
+ 54.50  look_up
+ 56.43  close  He's coming straight for us!
+ 58.60  eyes  Look at his feet.
+ 60.33  hands
+Act 5 at 61.33s — Rune tickets the warden for running.
+ 61.33  feet
+ 62.80  circle
+ 64.93  high    PEAK
+ 67.00  standoff
+ 69.33  medium  You broke your own rule.
+ 71.10  close  No running after midnight.

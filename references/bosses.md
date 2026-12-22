@@ -62,7 +62,7 @@ A moveId object overrides top-level shot fields. Setting sec rescales built-in e
 
 ## Direct a single attack
 
-[Boss definitions](../assets/bosses.json) store body plan, skin, armor, emission and scale. Use Cinderwing or Wintermaw for wings, Gravetide for three heads, Nightcoil for coils, Vesper or Thorn for long claws, Kiln or Breakwater for heavy fists. Cast with a name or override skin, coat, accent, rage and size. Default sizes of 3.1–4.1 suit the camera templates. Preview custom sizes up to 6. Phase 2 changes the emission color, not the monster shape.
+[Boss definitions](../assets/bosses.json) store body plan, skin, armor, emission and scale. Use Cinderwing or Wintermaw for wings, Gravetide for three heads, Nightcoil for coils, Vesper or Thorn for long claws, Kiln or Breakwater for heavy fists. Cast with a name or override skin, coat, accent, rage and size. Default sizes of 3.1–4.1 suit the camera templates. For sizes over 6 and up to 24 use [titan shots](titans.md) with explicit staging. The close combat templates assume ordinary boss sizes. Phase 2 changes the emission color, not the monster shape.
 
 Use normal studio shots for frame-specific direction. In this example B and R are the cast IDs in breach.
 

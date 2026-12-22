@@ -18,7 +18,9 @@ Baseline is Git commit 4753fe6. This is a planning assessment of breadth, not a 
 
 ## Boss expansion
 
-The 52-point milestone above predates the combat additions. Keep that planning estimate until more productions are reviewed. The inventory below includes the [boss expansion](bosses.md). The new example The Last Shield decoded 383 frames at 720 × 1280 and 30 fps with stereo audio, 12.77 seconds, −15.3 LUFS and −5.1 dB true peak. The separate check_battles.py sampled 75 shot midpoints across eight presets and five routes and checked skystrike foot heights at the start, midpoint and end. These checks do not measure weapon collision or guarantee continuity across cuts.
+The 52-point milestone above predates the combat additions. Keep that planning estimate until more productions are reviewed. The inventory below includes the [boss expansion](bosses.md). The previous compact-character version of The Last Shield decoded 383 frames at 720 × 1280 and 30 fps with stereo audio, 12.77 seconds, −15.3 LUFS and −5.1 dB true peak. The separate check_battles.py sampled 75 shot midpoints across eight presets and five routes and checked skystrike foot heights at the start, midpoint and end. These checks do not measure weapon collision or guarantee continuity across cuts.
+
+The adult revision includes a five-act [episode builder](architect.md), 16 additional presets, four titan cameras and three example episodes. The 75-second Midnight script checks at 2,250 frames before voice fitting. Visual review used sampled stills of adult poses and shots. Earlier full render measurements do not apply to the new proportions.
 
 ## Inventory
 
@@ -35,10 +37,11 @@ The 52-point milestone above predates the combat additions. Keep that planning e
 | Props | 15 | 23 |
 | Camera framings | 12 | 12 |
 | Additive camera moves | 0 | 10 |
-| Visual effects | 11 | 35 |
+| Visual effects including six giant appearances | 11 | 51 |
+| Titan camera modes | 0 | 4 |
 | Sequence blocks | 8 | 14 |
 | Beat card types | 0 | 14 |
-| Example scripts | 5 | 11 |
+| Example scripts | 5 | 14 |
 | Processed sound cues | 14 | 14 |
 | Bundled Gemini takes | 11 | 11 |
 

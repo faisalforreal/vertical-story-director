@@ -1,0 +1,164 @@
+{
+  "title": "Titans",
+  "world": "snow",
+  "cast": {
+    "Ren": "Rune",
+    "Dragon": {
+      "boss": "Cinderwing",
+      "size": 20
+    }
+  },
+  "shots": [
+    {
+      "world": "snow",
+      "sky": "3a2352",
+      "zenith": "0a0720",
+      "floor": "2b2740",
+      "sec": 3.0,
+      "cam": "wide",
+      "titan": "reveal",
+      "actors": {
+        "Ren": {
+          "do": "idle",
+          "at": [
+            -0.6,
+            2
+          ],
+          "yaw": 157
+        },
+        "Dragon": {
+          "do": "idle",
+          "at": [
+            0,
+            -22
+          ],
+          "yaw": 0
+        }
+      },
+      "hud": {
+        "name": "CINDERWING",
+        "title": "THE SKY EATER"
+      }
+    },
+    {
+      "world": "snow",
+      "sky": "3a2352",
+      "zenith": "0a0720",
+      "floor": "2b2740",
+      "sec": 2.0,
+      "cam": "wide",
+      "titan": "look_up",
+      "actors": {
+        "Ren": {
+          "do": "block",
+          "at": [
+            -0.6,
+            2
+          ],
+          "yaw": 157
+        },
+        "Dragon": {
+          "do": "bellow",
+          "at": [
+            0,
+            -22
+          ],
+          "yaw": 0
+        }
+      }
+    },
+    {
+      "world": "snow",
+      "sky": "3a2352",
+      "zenith": "0a0720",
+      "floor": "2b2740",
+      "sec": 2.0,
+      "cam": "wide",
+      "titan": "circle",
+      "actors": {
+        "Ren": {
+          "do": "lift",
+          "at": [
+            -0.6,
+            2
+          ],
+          "yaw": 157
+        },
+        "Dragon": {
+          "do": "windup",
+          "at": [
+            0,
+            -22
+          ],
+          "yaw": 0
+        }
+      }
+    },
+    {
+      "world": "snow",
+      "sky": "3a2352",
+      "zenith": "0a0720",
+      "floor": "2b2740",
+      "sec": 2.6,
+      "cam": "wide",
+      "titan": "reveal",
+      "actors": {
+        "Ren": {
+          "do": "idle",
+          "at": [
+            -0.6,
+            2
+          ],
+          "yaw": 157
+        }
+      },
+      "fx": [
+        {
+          "type": "colossus_king",
+          "from": [
+            0,
+            -20
+          ],
+          "size": 14
+        }
+      ],
+      "hud": {
+        "name": "ALDRIC",
+        "title": "THE MOUNTAIN KING"
+      }
+    },
+    {
+      "world": "snow",
+      "sky": "3a2352",
+      "zenith": "0a0720",
+      "floor": "2b2740",
+      "sec": 2.0,
+      "cam": "wide",
+      "titan": "look_up",
+      "actors": {
+        "Ren": {
+          "do": "block",
+          "at": [
+            -0.6,
+            2
+          ],
+          "yaw": 157
+        }
+      },
+      "fx": [
+        {
+          "type": "skeleton_king",
+          "from": [
+            0,
+            -20
+          ],
+          "size": 14
+        }
+      ],
+      "hud": {
+        "name": "MORVAIN",
+        "title": "KING OF THE DEAD"
+      }
+    }
+  ]
+}
