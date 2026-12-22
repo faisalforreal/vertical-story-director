@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.exe
+.env*
+*.mp4
+*.tmp
+reference_audio/

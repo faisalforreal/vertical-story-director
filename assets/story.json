@@ -1,0 +1,265 @@
+{
+  "title": "Staring Contest",
+  "cast": [
+    [
+      "Kore",
+      "a clear female storyteller sharing a dangerous secret with urgency"
+    ],
+    [
+      "Puck",
+      "Toby, a young, panicky baker struggling to keep his eyes open"
+    ],
+    [
+      "Iapetus",
+      "Bram, a quietly confident young man with dry comic timing"
+    ],
+    [
+      "Algenib",
+      "the Warden, a powerful older guard with a deep gravelly voice"
+    ]
+  ],
+  "lines": [
+    {
+      "role": 0,
+      "text": "After dark, blink and the Warden takes your shadow.",
+      "delivery": "Brisk, ominous.",
+      "start": 0,
+      "end": 87,
+      "captions": [
+        [
+          0,
+          23,
+          "AFTER DARK…"
+        ],
+        [
+          23,
+          39,
+          "BLINK"
+        ],
+        [
+          39,
+          62,
+          "AND THE WARDEN"
+        ],
+        [
+          62,
+          87,
+          "TAKES YOUR|SHADOW."
+        ]
+      ]
+    },
+    {
+      "role": 1,
+      "text": "Bro, my eyes are burning!",
+      "delivery": "On the verge of tears.",
+      "start": 88,
+      "end": 147,
+      "captions": [
+        [
+          90,
+          109,
+          "Bro…"
+        ],
+        [
+          109,
+          128,
+          "My eyes are"
+        ],
+        [
+          128,
+          147,
+          "BURNING."
+        ]
+      ]
+    },
+    {
+      "role": 1,
+      "text": "Bram! Open them!",
+      "delivery": "Sudden desperation.",
+      "start": 149,
+      "end": 204,
+      "captions": [
+        [
+          154,
+          181,
+          "Bram!"
+        ],
+        [
+          182,
+          204,
+          "Open them!"
+        ]
+      ]
+    },
+    {
+      "role": 2,
+      "text": "Nope.",
+      "delivery": "Short, flat refusal.",
+      "start": 207,
+      "end": 224,
+      "captions": [
+        [
+          207,
+          224,
+          "Nope."
+        ]
+      ]
+    },
+    {
+      "role": 3,
+      "text": "Your eyes are shut, boy.",
+      "delivery": "A cold accusation.",
+      "start": 270,
+      "end": 342,
+      "captions": [
+        [
+          270,
+          296,
+          "YOUR EYES"
+        ],
+        [
+          296,
+          322,
+          "ARE SHUT,"
+        ],
+        [
+          322,
+          342,
+          "BOY."
+        ]
+      ]
+    },
+    {
+      "role": 2,
+      "text": "Then technically, I'm not blinking.",
+      "delivery": "Amused but matter of fact.",
+      "start": 344,
+      "end": 416,
+      "captions": [
+        [
+          344,
+          382,
+          "Then technically…"
+        ],
+        [
+          384,
+          418,
+          "I’m not blinking."
+        ]
+      ]
+    },
+    {
+      "role": 3,
+      "text": "Funny. Open them. Look at me.",
+      "delivery": "A mocking first word, then sharp orders.",
+      "start": 419,
+      "end": 492,
+      "captions": [
+        [
+          423,
+          442,
+          "Funny."
+        ],
+        [
+          442,
+          463,
+          "Open them."
+        ],
+        [
+          463,
+          489,
+          "Look at me."
+        ]
+      ]
+    },
+    {
+      "role": 2,
+      "text": "Okay.",
+      "delivery": "One casual word, almost bored.",
+      "start": 496,
+      "end": 520,
+      "captions": [
+        [
+          496,
+          518,
+          "Okay."
+        ]
+      ]
+    },
+    {
+      "role": 3,
+      "text": "What... are you?",
+      "delivery": "Stunned and suddenly afraid.",
+      "start": 665,
+      "end": 731,
+      "captions": [
+        [
+          665,
+          692,
+          "What…"
+        ],
+        [
+          696,
+          728,
+          "are you?"
+        ]
+      ]
+    },
+    {
+      "role": 2,
+      "text": "My eyes hurt. I'm going home.",
+      "delivery": "Understated, tired, completely unimpressed.",
+      "start": 733,
+      "end": 800,
+      "captions": [
+        [
+          735,
+          766,
+          "My eyes hurt."
+        ],
+        [
+          770,
+          795,
+          "I’m going home."
+        ]
+      ]
+    },
+    {
+      "role": 1,
+      "text": "Bro... you just took his.",
+      "delivery": "Astonished realization. Stress his.",
+      "start": 828,
+      "end": 895,
+      "captions": [
+        [
+          828,
+          850,
+          "BRO…"
+        ],
+        [
+          850,
+          870,
+          "YOU JUST"
+        ],
+        [
+          870,
+          898,
+          "TOOK HIS."
+        ]
+      ]
+    }
+  ],
+  "colors": {
+    "baker": "c05429",
+    "hero": "107171",
+    "bakerHair": "532339",
+    "heroHair": "211932",
+    "bakerSkin": "c3744d",
+    "heroSkin": "ffb475",
+    "armor": "576991",
+    "scarf": "c11843",
+    "energy": "42faff",
+    "trim": "ffb749"
+  },
+  "cameraZoom": 1
+}

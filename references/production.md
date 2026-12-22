@@ -1,0 +1,19 @@
+# Production and verification
+
+## Local runtime
+
+Use Windows x64 with Python 3.13, NumPy 2.2.6, SciPy 1.18.1, OpenCV 5.0.0, Pillow 11.3, Windows Georgia Bold and Bold Italic, FFmpeg with libx264, AAC and ebur128, ffprobe and MinGW g++ with C++17 and OpenMP. These are the tested versions where available. Put tools on PATH. Tkinter is used for the masked key dialog. No software is installed automatically. Run from a workspace outside the skill. A repository checkout can be used directly by setting $tool to its scripts/reel.py.
+
+The original sample has 11 Gemini 3.1 Flash TTS preview WAVs. The voice client queries the Google model catalog and falls back to Gemini 2.5 Flash preview TTS if necessary. It sends only the relevant script lines and acting instructions to Google with an API key in a header. Confirm service authorization before new synthesis. Respect quotas. If an API call fails, resume with the unchanged command in the incomplete output folder. Completed numbered takes are reused. Credentials are never bundled. Do not use real secrets in episode JSON.
+
+## Quality checks
+
+Run without --gemini to reproduce the sample. The initial Windows rebuild matched the original SHA-256 ABFFA392AB2B9B2A8023340ED36CC068B8BECCA39FC00A05DC555DBA49014BCB. Encoder versions and fonts can change that value. The target is a 30 s, 720 × 1280, 30 fps BT.709 H.264 file with 48 kHz stereo AAC. The reference measured −15.6 LUFS and −4.1 dB true peak. Check full decode, no unexpected black or frozen frames, visible feet during contact, readable captions and an unobscured shadow. Use the generated Motion.jpg to inspect the eye snap and reveal. Review audio for rushed lines, clipping and speech buried by music. The mouth is driven by smoothed amplitude rather than phonemes. A masked character uses head motion and visor light.
+
+For optional offline transcription run python scripts/transcribe.py path/to/reel.mp4 with local Whisper, Torch and a preexisting ~/.cache/whisper/base.pt. Compare the output against story.json, especially short words and character names. The original model confused two occurrences of “Bro” while recognizing the rest of the dialogue. Speech recognition cannot confirm accent or acting.
+
+## Sound design and provenance
+
+The bundled bank contains the exact 14 processed cues and pitch-stable 168 BPM Version B bed used here. mix.py places individual effects, stereo pans, harmonic accents, low thumps and filtered wind. It shortens quiet pauses, compresses speech timing with FFmpeg atempo, adds a short Warden reflection, ducks the beat under dialogue, drops the bed at 343 and 493, and brings it back at 418, 555 and 878. The tracks can contain residual music and voices. This private working package grants no rights to redistribute them. Confirm rights or substitute authorized audio before publication. The --bank folder should mirror assets/bank. Use 48 kHz PCM16 mono effects and a 48 kHz PCM16 stereo bed at least 8.58 seconds long.
+
+To inspect the original method, see scripts/source_audio/cuts.json for times, source tags and filters. To recreate from the six local references, copy scripts/source_audio into a scratch folder directly under the reference folder. Run python references.py extract, then python references.py cuts from that copy. The source videos are read only. Optional speech and scan actions analyze the tracks. For the beat run python beat_edit.py in the same directory. It uses the Aura Stone excerpt after “I'm pushing back”, starting at sample 2055312 and lasting 148176 samples. The included beat is authoritative. The reconstruction approximates edge fades. The edit alternates different bars from 37.119 and 54.497 seconds with the chosen main bar, using 14 ms overlaps and 6 ms early cuts. No falling pitch. Full reference videos and raw extracted tracks stay local.

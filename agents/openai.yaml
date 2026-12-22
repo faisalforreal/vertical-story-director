@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vertical Story Director"
+  short_description: "Render and review voiced 3D fantasy comedy reels"
+  default_prompt: "Use $vertical-story-director to create a voiced vertical fantasy short."
